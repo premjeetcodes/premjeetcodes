@@ -1,0 +1,64 @@
+@property --border-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.glass-card {
+  padding: 2rem;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+/* The running gradient border using mask */
+.glass-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  /* border thickness */
+
+  /* Fallback for non-supporting browsers */
+  background: conic-gradient(from 0deg,
+      transparent 0%,
+      transparent 20%,
+      var(--accent-blue-light) 40%,
+      var(--accent-blue) 50%,
+      var(--accent-orange) 60%,
+      var(--accent-orange-light) 80%,
+      transparent 100%);
+
+  background: conic-gradient(from var(--border-angle, 0deg),
+      transparent 0%,
+      transparent 20%,
+      var(--accent-blue-light) 40%,
+      var(--accent-blue) 50%,
+      var(--accent-orange) 60%,
+      var(--accent-orange-light) 80%,
+      transparent 100%);
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+
+  animation: spin-border-angle 8s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes spin-border-angle {
+  to {
+    --border-angle: 360deg;
+  }
+}
+
+.glass-card.hover-effect:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--glass-shadow), 0 0 20px var(--accent-blue-glow);
+}
+
+.glass-card.hover-effect:hover::before {
+  animation-duration: 4s;
+}

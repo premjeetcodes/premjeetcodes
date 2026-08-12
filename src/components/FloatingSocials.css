@@ -1,0 +1,105 @@
+.floating-socials {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.floating-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: transform 0.3s ease;
+}
+
+.floating-btn:hover {
+  transform: scale(1.1) translateY(-5px);
+}
+
+.icon-wrapper {
+  color: white;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+.pulse {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  z-index: 1;
+  animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+/* WhatsApp Colors */
+.whatsapp .icon-wrapper {
+  background-color: #25d366;
+  box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+}
+.whatsapp .pulse { background-color: #25d366; }
+
+/* LinkedIn Colors */
+.linkedin .icon-wrapper {
+  background-color: #0077b5;
+  box-shadow: 0 4px 20px rgba(0, 119, 181, 0.4);
+}
+.linkedin .pulse { background-color: #0077b5; animation-delay: 0.6s; }
+
+/* GitHub Colors */
+.github .icon-wrapper {
+  background-color: #333;
+  box-shadow: 0 4px 20px rgba(51, 51, 51, 0.4);
+}
+.github .pulse { background-color: #333; animation-delay: 1.2s; }
+
+/* Instagram Colors */
+.instagram .icon-wrapper {
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  box-shadow: 0 4px 20px rgba(220, 39, 67, 0.4);
+}
+.instagram .pulse { background-color: #dc2743; animation-delay: 1.8s; }
+
+[data-theme="dark"] .github .icon-wrapper {
+  background-color: #ffffff;
+  color: #333;
+  box-shadow: 0 4px 20px rgba(255, 255, 255, 0.2);
+}
+[data-theme="dark"] .github .pulse {
+  background-color: #ffffff;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+@media (max-width: 768px) {
+  .floating-socials {
+    bottom: 5rem; /* Moved up to prevent hiding behind mobile browser UI */
+    right: 1.2rem;
+    gap: 1rem;
+    z-index: 999999; /* Ensure it stays on top */
+  }
+  
+  .icon-wrapper {
+    width: 44px;
+    height: 44px;
+  }
+  
+  .floating-btn svg {
+    transform: scale(0.85);
+  }
+}

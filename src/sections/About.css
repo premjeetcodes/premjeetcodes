@@ -1,0 +1,46 @@
+.about-section {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+.about-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.about-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem 2rem;
+  min-width: 250px;
+  flex: 1;
+}
+
+.about-icon-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-title {
+  font-size: 1.1rem;
+  margin-bottom: 0;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.about-desc {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  .about-card {
+    min-width: 100%;
+  }
+}

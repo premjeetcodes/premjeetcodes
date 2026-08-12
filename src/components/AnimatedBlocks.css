@@ -1,0 +1,114 @@
+.animated-blocks-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.block {
+  position: absolute;
+  backdrop-filter: blur(8px);
+  animation: floatBlock 15s infinite ease-in-out alternate;
+}
+
+/* Shapes */
+.shape-square {
+  background: linear-gradient(135deg, var(--accent-blue-glow), transparent);
+  border: 1px solid var(--border-highlight);
+  border-radius: 20px;
+}
+
+.shape-circle {
+  background: linear-gradient(135deg, var(--accent-orange-glow), transparent);
+  border: 1px solid var(--accent-orange-glow);
+  border-radius: 50%;
+}
+
+.shape-triangle {
+  background: linear-gradient(135deg, var(--accent-blue-glow), var(--accent-orange-glow));
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+}
+
+.shape-star {
+  background: linear-gradient(135deg, var(--accent-orange-glow), var(--accent-blue-glow));
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+/* Base block sizes and animations */
+.block-1 { width: 120px; height: 120px; animation-duration: 18s; animation-delay: 0s; }
+.block-2 { width: 150px; height: 150px; animation-duration: 22s; animation-delay: -5s; }
+.block-3 { width: 100px; height: 100px; animation-duration: 15s; animation-delay: -2s; }
+.block-4 { width: 200px; height: 200px; animation-duration: 25s; animation-delay: -10s; }
+.block-5 { width: 130px; height: 130px; animation-duration: 12s; animation-delay: -7s; }
+.block-6 { width: 90px; height: 90px; animation-duration: 20s; animation-delay: -12s; }
+
+/* Variant 1 Positions (Default) */
+.variant-1 .block-1 { top: 10%; left: 10%; }
+.variant-1 .block-2 { top: 60%; left: 5%; }
+.variant-1 .block-3 { top: 20%; right: 15%; }
+.variant-1 .block-4 { bottom: -5%; right: -5%; }
+.variant-1 .block-5 { top: 45%; right: 25%; }
+.variant-1 .block-6 { bottom: 15%; left: 25%; }
+
+/* Variant 2 Positions */
+.variant-2 .block-1 { top: 50%; left: 15%; }
+.variant-2 .block-2 { top: 10%; left: 80%; }
+.variant-2 .block-3 { top: 70%; right: 20%; }
+.variant-2 .block-4 { bottom: 15%; right: 40%; }
+.variant-2 .block-5 { top: 25%; right: 55%; }
+.variant-2 .block-6 { bottom: 5%; left: 45%; }
+
+/* Variant 3 Positions */
+.variant-3 .block-1 { top: 20%; left: 60%; }
+.variant-3 .block-2 { top: 80%; left: 20%; }
+.variant-3 .block-3 { top: 40%; right: 10%; }
+.variant-3 .block-4 { bottom: 20%; right: 60%; }
+.variant-3 .block-5 { top: 15%; right: 35%; }
+.variant-3 .block-6 { bottom: 30%; left: 10%; }
+
+/* Variant 4 Positions */
+.variant-4 .block-1 { top: 70%; left: 10%; }
+.variant-4 .block-2 { top: 30%; left: 30%; }
+.variant-4 .block-3 { top: 10%; right: 45%; }
+.variant-4 .block-4 { bottom: 50%; right: 15%; }
+.variant-4 .block-5 { top: 80%; right: 5%; }
+.variant-4 .block-6 { bottom: 10%; left: 75%; }
+
+/* Variant 5 Positions */
+.variant-5 .block-1 { top: 15%; left: 5%; }
+.variant-5 .block-2 { top: 45%; left: 85%; }
+.variant-5 .block-3 { top: 75%; right: 15%; }
+.variant-5 .block-4 { bottom: -10%; right: 30%; }
+.variant-5 .block-5 { top: 25%; right: 10%; }
+.variant-5 .block-6 { bottom: 25%; left: 15%; }
+
+/* Variant 6 Positions */
+.variant-6 .block-1 { top: 5%; left: 40%; }
+.variant-6 .block-2 { top: 65%; left: 15%; }
+.variant-6 .block-3 { top: 85%; right: 25%; }
+.variant-6 .block-4 { bottom: 35%; right: 5%; }
+.variant-6 .block-5 { top: 35%; right: 75%; }
+.variant-6 .block-6 { bottom: 55%; left: 60%; }
+
+@keyframes floatBlock {
+  0% { transform: translateY(0) rotate(0deg) scale(1); }
+  50% { transform: translateY(-30px) rotate(15deg) scale(1.05); }
+  100% { transform: translateY(20px) rotate(-10deg) scale(0.95); }
+}
+
+@media (max-width: 768px) {
+  .block {
+    opacity: 0.5;
+  }
+  
+  .block-1 { width: 60px; height: 60px; }
+  .block-2 { width: 75px; height: 75px; }
+  .block-3 { width: 50px; height: 50px; }
+  .block-4 { width: 100px; height: 100px; }
+  .block-5 { width: 65px; height: 65px; }
+  .block-6 { width: 45px; height: 45px; }
+}

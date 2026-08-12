@@ -1,0 +1,51 @@
+.glow-button {
+  position: relative;
+  display: inline-block;
+  padding: 1px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--accent-blue), var(--accent-orange));
+  border: none;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.3s ease;
+  overflow: hidden;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.glow-button.primary {
+  box-shadow: 0 0 15px var(--accent-blue-glow);
+}
+
+.glow-button.primary:hover {
+  box-shadow: 0 0 25px var(--accent-blue-glow), 0 0 10px var(--accent-orange-glow);
+}
+
+.glow-button.secondary {
+  background: var(--glass-border);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+}
+
+.glow-button.secondary:hover {
+  background: linear-gradient(90deg, var(--accent-blue), var(--accent-orange));
+  box-shadow: 0 0 15px var(--accent-blue-glow);
+}
+
+.glow-button-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 2rem;
+  background: var(--bg-tertiary);
+  border-radius: 7px;
+  color: var(--text-primary);
+  transition: background 0.3s ease;
+  height: 100%;
+  width: 100%;
+}
+
+.glow-button:hover .glow-button-content {
+  background: var(--bg-tertiary);
+}

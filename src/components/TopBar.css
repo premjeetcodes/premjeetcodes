@@ -1,0 +1,50 @@
+.topbar {
+  background: var(--bg-tertiary);
+  border-bottom: 1px solid var(--border-color);
+  padding: 0.5rem 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  z-index: 1001;
+  position: relative;
+}
+
+.topbar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.badge-icon {
+  color: var(--accent-blue-light);
+  display: flex;
+  align-items: center;
+}
+
+.badge-divider {
+  width: 1px;
+  height: 12px;
+  background-color: var(--border-color);
+}
+
+.topbar-right {
+  text-align: right;
+}
+
+@media (max-width: 768px) {
+  .topbar-container {
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+  }
+}
