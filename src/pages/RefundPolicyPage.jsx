@@ -1,24 +1,37 @@
 import React from 'react';
 import AnimatedSection from '../components/AnimatedSection';
+import { profile } from '../data/profileData';
 
 const RefundPolicyPage = () => {
   return (
-    <div className="page-wrapper" style={{ paddingTop: '4rem' }}>
+    <div className="page-wrapper">
       <AnimatedSection>
-        <h1 className="section-title">Refund <span className="text-gradient-orange">Policy</span></h1>
-        <div className="glass-panel" style={{ padding: '3rem', borderRadius: '24px', maxWidth: '800px', margin: '0 auto' }}>
-          <div style={{ color: 'var(--text-secondary)', lineHeight: '1.8' }}>
-            <p>At PremjeetCodes, I strive to ensure absolute satisfaction with my services. My refund policy is designed to be fair and transparent.</p>
-            
-            <h3 style={{ color: 'var(--text-primary)', marginBottom: '1rem', marginTop: '2rem' }}>Digital Services</h3>
-            <p>Due to the nature of custom software development, refunds are typically handled on a milestone basis as outlined in the project contract. Once a milestone is approved and delivered, payments for that milestone are non-refundable.</p>
-            
-            <h3 style={{ color: 'var(--text-primary)', marginBottom: '1rem', marginTop: '2rem' }}>Cancellation</h3>
-            <p>If you wish to cancel a project before any work has commenced, a full refund of any deposits will be issued. If work has commenced, you will be billed only for the hours/work completed up to the point of cancellation.</p>
-            
-            <h3 style={{ color: 'var(--text-primary)', marginBottom: '1rem', marginTop: '2rem' }}>Contact</h3>
-            <p>If you have any questions about my refund policy, please contact me at premjeet121997@gmail.com.</p>
-          </div>
+        <div className="section-header-center">
+          <span className="section-eyebrow">Consulting</span>
+          <h1 className="section-title">
+            Engagement &amp; <span className="text-gradient-orange">Cancellation</span>
+          </h1>
+        </div>
+
+        <div className="glass-panel" style={{ padding: '2.25rem', maxWidth: '800px', margin: '0 auto', lineHeight: '1.8' }}>
+          <p style={{ marginBottom: '1.5rem' }}>
+            For independent architecture consulting or engineering engagements, terms and deliverables are agreed in writing before work begins.
+          </p>
+
+          <h2 style={{ fontSize: '1.15rem', marginBottom: '0.5rem' }}>Milestone Scope</h2>
+          <p style={{ marginBottom: '1.5rem' }}>
+            Deliverables are tracked per milestone. Completed and approved milestones are non-refundable once delivered.
+          </p>
+
+          <h2 style={{ fontSize: '1.15rem', marginBottom: '0.5rem' }}>Cancellation</h2>
+          <p style={{ marginBottom: '1.5rem' }}>
+            Engagements cancelled prior to kickoff receive a full refund of any advance deposit. Once work starts, billing reflects only the effort completed up to the cancellation date.
+          </p>
+
+          <h2 style={{ fontSize: '1.15rem', marginBottom: '0.5rem' }}>Contact</h2>
+          <p style={{ margin: 0 }}>
+            Questions? Write to <a href={profile.emailHref}>{profile.email}</a>.
+          </p>
         </div>
       </AnimatedSection>
     </div>

@@ -10,3 +10,16 @@ export function applyPalette(paletteId) {
   localStorage.setItem('palette', paletteId);
   window.dispatchEvent(new CustomEvent('palette-change', { detail: paletteId }));
 }
+
+export function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  localStorage.setItem('theme', theme);
+  window.dispatchEvent(new CustomEvent('theme-change', { detail: theme }));
+}
+
+export function toggleThemeGlobal() {
+  const current = document.documentElement.getAttribute('data-theme') || 'dark';
+  const next = current === 'light' ? 'dark' : 'light';
+  applyTheme(next);
+  return next;
+}

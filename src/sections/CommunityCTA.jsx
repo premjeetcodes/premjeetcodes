@@ -7,7 +7,7 @@ import GlowButton from '../components/GlowButton';
 import { profile } from '../data/profileData';
 import './CommunityCTA.css';
 
-const bannerImg = `${import.meta.env.BASE_URL}images/ai-core-banner.jpg`;
+const bannerImg = `${import.meta.env.BASE_URL}images/ai-core-banner.webp`;
 
 const CommunityCTA = () => {
   return (

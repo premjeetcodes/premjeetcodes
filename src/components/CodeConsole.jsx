@@ -35,7 +35,8 @@ export async function queryKnowledge(prompt: string, ws: Socket) {
     label: 'McpPanel.php',
     kind: 'code',
     lang: 'PHP / Laravel',
-    code: `// MCP Natural-Language CRM Action Dispatcher
+    code: `<?php
+// MCP Natural-Language CRM Action Dispatcher
 final class McpActionExecutor {
     public function execute(string $tool, array $args): array
     {
@@ -65,66 +66,99 @@ kiteTicker.on('ticks', async (ticks) => {
   },
 ];
 
-// Simple deterministic token highlighter for readable, crisp code colors
 function renderHighlightedLine(line) {
-  if (line.trim().startsWith('//')) {
+  if (line.trim().startsWith('//') || line.trim() === '<?php') {
     return <span className="tok-comment">{line}</span>;
   }
 
-  const parts = line.split(/(\b(?:export|async|function|const|await|return|if|for|of|final|class|public|match|default|throw|new|string|array)\b|'[^']*'|`[^`]*`|\d+%?)/g);
+  const parts = line.split(
+    /(\b(?:export|async|function|const|await|return|if|for|of|final|class|public|match|default|throw|new|string|array)\b|'[^']*'|`[^`]*`|\d+%?)/g
+  );
   return parts.map((part, idx) => {
-    if (/^(?:export|async|function|const|await|return|if|for|of|final|class|public|match|default|throw|new|string|array)$/.test(part)) {
-      return <span key={idx} className="tok-kw">{part}</span>;
+    if (
+      /^(?:export|async|function|const|await|return|if|for|of|final|class|public|match|default|throw|new|string|array)$/.test(
+        part
+      )
+    ) {
+      return (
+        <span key={idx} className="tok-kw">
+          {part}
+        </span>
+      );
     }
     if (/^('[^']*'|`[^`]*`)$/.test(part)) {
-      return <span key={idx} className="tok-str">{part}</span>;
+      return (
+        <span key={idx} className="tok-str">
+          {part}
+        </span>
+      );
     }
     if (/^\d+%?$/.test(part)) {
-      return <span key={idx} className="tok-num">{part}</span>;
+      return (
+        <span key={idx} className="tok-num">
+          {part}
+        </span>
+      );
     }
     return <span key={idx}>{part}</span>;
   });
 }
 
+// Geometrically exact centered nodes: box width = 128, height = 48
+const BOX_W = 128;
+const BOX_H = 48;
+
 const AnimatedArchDiagram = () => {
   const shouldReduceMotion = useReducedMotion();
 
   const nodes = [
-    { x: 52, y: 58, label: 'Client Prompt', sub: 'REST / Socket.IO', color: 'var(--accent-secondary-light)' },
-    { x: 205, y: 58, label: 'MCP & RAG Router', sub: 'Node · Laravel', color: 'var(--accent-primary-light)' },
-    { x: 128, y: 156, label: 'Pinecone + Redis', sub: 'Vector & Cache', color: 'var(--accent-secondary-light)' },
-    { x: 300, y: 156, label: 'LLM Token Stream', sub: 'OpenAI · Claude · Vapi', color: 'var(--accent-emerald)' },
+    { cx: 88, cy: 52, label: 'Client Prompt', sub: 'REST · Socket.IO', color: 'var(--accent-secondary-light)' },
+    { cx: 312, cy: 52, label: 'MCP & RAG Router', sub: 'Node · Laravel', color: 'var(--accent-primary-light)' },
+    { cx: 88, cy: 146, label: 'Pinecone + Redis', sub: 'Vectors · Cache', color: 'var(--accent-secondary-light)' },
+    { cx: 312, cy: 146, label: 'LLM Token Stream', sub: 'OpenAI · Claude · Vapi', color: 'var(--accent-emerald)' },
   ];
 
+  // Paths connect cleanly to exact box edges (cx ± BOX_W/2, cy ± BOX_H/2)
   const paths = [
-    { d: 'M 98 58 L 160 58', delay: 0, color: 'var(--accent-secondary-light)' },
-    { d: 'M 190 80 L 145 134', delay: 0.7, color: 'var(--accent-primary-light)' },
-    { d: 'M 178 156 L 250 156', delay: 1.4, color: 'var(--accent-secondary-light)' },
-    { d: 'M 228 80 L 282 134', delay: 2.0, color: 'var(--accent-emerald)' },
+    { d: `M ${88 + BOX_W / 2} 52 L ${312 - BOX_W / 2} 52`, delay: 0, color: 'var(--accent-secondary-light)' },
+    { d: `M ${312 - BOX_W / 2} 62 L ${88 + BOX_W / 2} 136`, delay: 0.65, color: 'var(--accent-primary-light)' },
+    { d: `M ${88 + BOX_W / 2} 146 L ${312 - BOX_W / 2} 146`, delay: 1.3, color: 'var(--accent-secondary-light)' },
+    { d: `M 312 ${52 + BOX_H / 2} L 312 ${146 - BOX_H / 2}`, delay: 1.95, color: 'var(--accent-emerald)' },
   ];
 
   return (
     <div className="arch-svg-wrap">
-      <svg viewBox="0 0 385 218" className="arch-svg" role="img" aria-label="Animated AI backend architecture flow diagram">
+      <svg
+        viewBox="0 0 400 212"
+        className="arch-svg"
+        role="img"
+        aria-label="Animated AI backend architecture flow diagram"
+      >
         <defs>
-          <filter id="glow-dot" x="-50%" y="-50%" width="200%" height="200%">
-            <feGaussianBlur stdDeviation="2.5" result="blur" />
+          <filter id="glow-dot" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="2.4" result="blur" />
             <feMerge>
               <feMergeNode in="blur" />
               <feMergeNode in="SourceGraphic" />
             </feMerge>
           </filter>
-          <pattern id="mini-grid" width="18" height="18" patternUnits="userSpaceOnUse">
+          <pattern id="mini-grid" width="20" height="20" patternUnits="userSpaceOnUse">
             <circle cx="1.5" cy="1.5" r="0.8" fill="rgba(148,163,184,0.22)" />
           </pattern>
         </defs>
 
-        <rect x="0" y="0" width="385" height="218" fill="url(#mini-grid)" rx="10" />
+        <rect x="0" y="0" width="400" height="212" fill="url(#mini-grid)" rx="10" />
 
         {/* Connection Paths */}
         {paths.map((p, idx) => (
           <g key={idx}>
-            <path d={p.d} stroke="rgba(148,163,184,0.34)" strokeWidth="1.6" strokeDasharray="4 4" fill="none" />
+            <path
+              d={p.d}
+              stroke="rgba(148,163,184,0.36)"
+              strokeWidth="1.6"
+              strokeDasharray="4 4"
+              fill="none"
+            />
             {!shouldReduceMotion && (
               <circle r="3.6" fill={p.color} filter="url(#glow-dot)">
                 <animateMotion dur="2.6s" begin={`${p.delay}s`} repeatCount="indefinite" path={p.d} />
@@ -133,40 +167,72 @@ const AnimatedArchDiagram = () => {
           </g>
         ))}
 
-        {/* Nodes */}
-        {nodes.map((node, idx) => (
-          <motion.g
-            key={node.label}
-            initial={{ opacity: 0, scale: 0.92 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.35, delay: idx * 0.08 }}
-          >
-            <rect
-              x={node.x - 48}
-              y={node.y - 24}
-              width="112"
-              height="48"
-              rx="10"
-              fill="var(--bg-secondary)"
-              stroke={node.color}
-              strokeOpacity="0.65"
-              strokeWidth="1.3"
-            />
-            <circle cx={node.x - 34} cy={node.y - 6} r="3.5" fill={node.color} />
-            <text x={node.x - 24} y={node.y - 2} fill="var(--text-primary)" fontSize="9.8" fontWeight="600" fontFamily="var(--font-body)">
-              {node.label}
-            </text>
-            <text x={node.x - 34} y={node.y + 13} fill="var(--text-muted)" fontSize="7.6" fontFamily="var(--font-mono)">
-              {node.sub}
-            </text>
-          </motion.g>
-        ))}
+        {/* Centered Nodes */}
+        {nodes.map((node, idx) => {
+          const x = node.cx - BOX_W / 2;
+          const y = node.cy - BOX_H / 2;
+          return (
+            <motion.g
+              key={node.label}
+              initial={{ opacity: 0, scale: 0.94 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.35, delay: idx * 0.08 }}
+              style={{ transformOrigin: `${node.cx}px ${node.cy}px` }}
+            >
+              <rect
+                x={x}
+                y={y}
+                width={BOX_W}
+                height={BOX_H}
+                rx="10"
+                fill="var(--bg-secondary)"
+                stroke={node.color}
+                strokeOpacity="0.7"
+                strokeWidth="1.3"
+              />
+              <circle cx={x + 14} cy={y + 18} r="3.4" fill={node.color} />
+              <text
+                x={x + 24}
+                y={y + 21.5}
+                fill="var(--text-primary)"
+                fontSize="9.8"
+                fontWeight="600"
+                fontFamily="var(--font-body)"
+              >
+                {node.label}
+              </text>
+              <text
+                x={x + 14}
+                y={y + 36}
+                fill="var(--text-muted)"
+                fontSize="7.5"
+                fontFamily="var(--font-mono)"
+              >
+                {node.sub}
+              </text>
+            </motion.g>
+          );
+        })}
 
         {/* Status badge bottom-left */}
         <g>
-          <rect x="14" y="189" width="174" height="20" rx="10" fill="var(--bg-tertiary)" stroke="var(--border-color)" />
-          <circle cx="26" cy="199" r="3" fill="var(--accent-emerald)" />
-          <text x="35" y="202.5" fill="var(--text-secondary)" fontSize="7.5" fontFamily="var(--font-mono)">
+          <rect
+            x="24"
+            y="182"
+            width="186"
+            height="20"
+            rx="10"
+            fill="var(--bg-tertiary)"
+            stroke="var(--border-color)"
+          />
+          <circle cx="36" cy="192" r="3" fill="var(--accent-emerald)" />
+          <text
+            x="45"
+            y="195.5"
+            fill="var(--text-secondary)"
+            fontSize="7.5"
+            fontFamily="var(--font-mono)"
+          >
             p95 latency: &lt; 180ms · cached
           </text>
         </g>

@@ -1,5 +1,6 @@
 import React from 'react';
 import { MapPin, Mail, Terminal } from 'lucide-react';
+import { profile } from '../data/profileData';
 import './TopBar.css';
 
 const TopBar = () => {
@@ -12,19 +13,19 @@ const TopBar = () => {
           <span className="badge-divider" aria-hidden="true"></span>
           <span className="topbar-meta">
             <MapPin size={13} aria-hidden="true" />
-            New Delhi, India
+            {profile.location}
           </span>
         </div>
 
         <div className="topbar-right">
-          <a href="mailto:premjeet121997@gmail.com" className="topbar-link">
+          <a href={profile.emailHref} className="topbar-link">
             <Mail size={13} aria-hidden="true" />
-            premjeet121997@gmail.com
+            {profile.email}
           </a>
           <span className="badge-divider" aria-hidden="true"></span>
           <span className="topbar-meta mono">
             <Terminal size={13} aria-hidden="true" />
-            7+ yrs exp
+            {profile.yearsExperience} yrs exp
           </span>
         </div>
       </div>

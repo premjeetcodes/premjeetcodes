@@ -26,11 +26,17 @@ const AIAssistant = () => {
     },
   ]);
   const endRef = useRef(null);
+  const streamIntervalRef = useRef(null);
 
   useEffect(() => {
     const onOpen = () => setIsOpen(true);
     window.addEventListener('open-ai-assistant', onOpen);
-    return () => window.removeEventListener('open-ai-assistant', onOpen);
+    return () => {
+      window.removeEventListener('open-ai-assistant', onOpen);
+      if (streamIntervalRef.current) {
+        clearInterval(streamIntervalRef.current);
+      }
+    };
   }, []);
 
   useEffect(() => {
@@ -60,10 +66,11 @@ const AIAssistant = () => {
       return;
     }
 
+    if (streamIntervalRef.current) clearInterval(streamIntervalRef.current);
     setIsStreaming(true);
     const words = answer.split(' ');
     let idx = 0;
-    const timer = setInterval(() => {
+    streamIntervalRef.current = setInterval(() => {
       idx += 2;
       const partial = idx >= words.length ? answer : words.slice(0, idx).join(' ');
       setMessages((prev) => {
@@ -72,7 +79,8 @@ const AIAssistant = () => {
         return copy;
       });
       if (idx >= words.length) {
-        clearInterval(timer);
+        clearInterval(streamIntervalRef.current);
+        streamIntervalRef.current = null;
         setIsStreaming(false);
       }
     }, 30);

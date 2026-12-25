@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { NavLink, Link } from 'react-router-dom';
 import { Menu, X, Search } from 'lucide-react';
 import GlowButton from './GlowButton';
@@ -19,6 +19,12 @@ const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
+  const shortcutLabel = useMemo(() => {
+    if (typeof navigator === 'undefined') return 'Ctrl+K';
+    const isMac = /Mac|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    return isMac ? '⌘K' : 'Ctrl+K';
+  }, []);
+
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 24);
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -33,7 +39,10 @@ const Navbar = () => {
   }, [isMobileMenuOpen]);
 
   const closeMenu = () => setIsMobileMenuOpen(false);
-  const openPalette = () => window.dispatchEvent(new CustomEvent('open-command-palette'));
+  const openPalette = () => {
+    closeMenu();
+    window.dispatchEvent(new CustomEvent('open-command-palette'));
+  };
 
   return (
     <header className={`navbar ${isScrolled ? 'scrolled' : ''}`}>
@@ -67,11 +76,11 @@ const Navbar = () => {
             type="button"
             className="cmd-trigger mono"
             onClick={openPalette}
-            aria-label="Open command palette (Ctrl+K)"
-            title="Command palette (Ctrl+K)"
+            aria-label={`Open command palette (${shortcutLabel})`}
+            title={`Command palette (${shortcutLabel})`}
           >
             <Search size={13} aria-hidden="true" />
-            <span>⌘K</span>
+            <span>{shortcutLabel}</span>
           </button>
           <PaletteSwitcher />
           <ThemeToggle />
@@ -81,6 +90,14 @@ const Navbar = () => {
         </div>
 
         <div className="mobile-controls">
+          <button
+            type="button"
+            className="mobile-menu-toggle"
+            onClick={openPalette}
+            aria-label="Open command palette"
+          >
+            <Search size={18} aria-hidden="true" />
+          </button>
           <ThemeToggle />
           <button
             type="button"

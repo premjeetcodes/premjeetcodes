@@ -163,7 +163,8 @@
   flex-shrink: 0;
 }
 
-.tok-comment { color: #64748b; font-style: italic; }
+.tok-comment { color: #8b9ab0; font-style: italic; }
+[data-theme="light"] .tok-comment { color: #475569; font-style: italic; }
 .tok-kw { color: var(--accent-primary-light); font-weight: 600; }
 .tok-str { color: var(--accent-secondary-light); }
 .tok-num { color: var(--accent-emerald); }

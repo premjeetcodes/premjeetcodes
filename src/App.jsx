@@ -9,7 +9,6 @@ import PortfolioPage from './pages/PortfolioPage';
 import ContactPage from './pages/ContactPage';
 import TermsPage from './pages/TermsPage';
 import RefundPolicyPage from './pages/RefundPolicyPage';
-import './App.css';
 
 function App() {
   const basename = import.meta.env.BASE_URL;

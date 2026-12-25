@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "lint": "eslint .",
+    "lint": "oxlint src",
     "preview": "vite preview",
     "predeploy": "vite build --base=/premjeetcodes/",
     "deploy": "gh-pages -d dist"

@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Search, Sparkles, Mail, Palette, ArrowRight, X, Sun } from 'lucide-react';
 import { FaGithub, FaLinkedinIn } from 'react-icons/fa';
-import { PALETTES, applyPalette } from '../utils/palettes';
+import { PALETTES, applyPalette, toggleThemeGlobal } from '../utils/palettes';
 import { profile } from '../data/profileData';
 import './CommandPalette.css';
 
@@ -12,8 +12,11 @@ const CommandPalette = () => {
   const shouldReduceMotion = useReducedMotion();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
+  const [activeIndex, setActiveIndex] = useState(0);
   const [toast, setToast] = useState('');
   const inputRef = useRef(null);
+  const modalRef = useRef(null);
+  const prevFocusRef = useRef(null);
 
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -36,8 +39,14 @@ const CommandPalette = () => {
 
   useEffect(() => {
     if (open) {
+      prevFocusRef.current = document.activeElement;
       setQuery('');
-      setTimeout(() => inputRef.current?.focus(), 40);
+      setActiveIndex(0);
+      const t = setTimeout(() => inputRef.current?.focus(), 30);
+      return () => clearTimeout(t);
+    } else if (prevFocusRef.current && typeof prevFocusRef.current.focus === 'function') {
+      prevFocusRef.current.focus();
+      prevFocusRef.current = null;
     }
   }, [open]);
 
@@ -61,10 +70,8 @@ const CommandPalette = () => {
         label: 'Toggle Light / Dark Mode',
         icon: Sun,
         run: () => {
-          const cur = document.documentElement.getAttribute('data-theme');
-          const next = cur === 'light' ? 'dark' : 'light';
-          document.documentElement.setAttribute('data-theme', next);
-          localStorage.setItem('theme', next);
+          const next = toggleThemeGlobal();
+          showToast(`Switched to ${next} mode`);
         },
       },
       ...PALETTES.map((p) => ({
@@ -84,7 +91,7 @@ const CommandPalette = () => {
             await navigator.clipboard.writeText(profile.email);
             showToast('Email copied!');
           } catch {
-            // ignore
+            showToast(profile.email);
           }
         },
       },
@@ -94,15 +101,49 @@ const CommandPalette = () => {
     [navigate]
   );
 
-  const filtered = actions.filter(
-    (a) =>
-      a.label.toLowerCase().includes(query.toLowerCase()) ||
-      a.group.toLowerCase().includes(query.toLowerCase())
+  const filtered = useMemo(
+    () =>
+      actions.filter(
+        (a) =>
+          a.label.toLowerCase().includes(query.toLowerCase()) ||
+          a.group.toLowerCase().includes(query.toLowerCase())
+      ),
+    [actions, query]
   );
 
   const handleRun = (action) => {
     action.run();
     if (action.id !== 'copy-email') setOpen(false);
+  };
+
+  // Arrow-key navigation, Enter execution, and basic focus trap inside modal
+  const handleModalKeyDown = (e) => {
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      if (filtered.length > 0) setActiveIndex((i) => (i + 1) % filtered.length);
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (filtered.length > 0) setActiveIndex((i) => (i - 1 + filtered.length) % filtered.length);
+    } else if (e.key === 'Enter' && document.activeElement === inputRef.current) {
+      if (filtered[activeIndex]) {
+        e.preventDefault();
+        handleRun(filtered[activeIndex]);
+      }
+    } else if (e.key === 'Tab' && modalRef.current) {
+      const focusable = modalRef.current.querySelectorAll(
+        'button:not([disabled]), input:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'
+      );
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
   };
 
   return (
@@ -119,12 +160,14 @@ const CommandPalette = () => {
           aria-label="Command palette"
         >
           <motion.div
+            ref={modalRef}
             className="cmd-modal glass-panel"
             initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, scale: 0.96, y: -12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: -8 }}
             transition={{ duration: 0.16 }}
             onClick={(e) => e.stopPropagation()}
+            onKeyDown={handleModalKeyDown}
           >
             <div className="cmd-search-row">
               <Search size={18} className="cmd-search-icon" aria-hidden="true" />
@@ -132,26 +175,34 @@ const CommandPalette = () => {
                 ref={inputRef}
                 type="text"
                 value={query}
-                onChange={(e) => setQuery(e.target.value)}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setActiveIndex(0);
+                }}
                 placeholder="Type a command, palette, or page..."
                 className="cmd-input"
+                aria-label="Search commands"
               />
               <button type="button" className="cmd-close-btn" onClick={() => setOpen(false)} aria-label="Close command palette">
                 <X size={16} aria-hidden="true" />
               </button>
             </div>
 
-            <div className="cmd-list">
+            <div className="cmd-list" role="listbox" aria-label="Available commands">
               {filtered.length === 0 ? (
                 <p className="cmd-empty">No commands match &ldquo;{query}&rdquo;.</p>
               ) : (
-                filtered.map((action) => {
+                filtered.map((action, idx) => {
                   const Icon = action.icon;
+                  const isActive = idx === activeIndex;
                   return (
                     <button
                       key={action.id}
                       type="button"
-                      className="cmd-item"
+                      role="option"
+                      aria-selected={isActive}
+                      className={`cmd-item ${isActive ? 'active' : ''}`}
+                      onMouseEnter={() => setActiveIndex(idx)}
                       onClick={() => handleRun(action)}
                     >
                       <span className="cmd-item-left">
@@ -166,7 +217,7 @@ const CommandPalette = () => {
             </div>
 
             <div className="cmd-footer mono">
-              <span>{toast || 'Press Esc to close'}</span>
+              <span>{toast || '↑↓ navigate · Enter run · Esc close'}</span>
               <span>Ctrl / ⌘ + K</span>
             </div>
           </motion.div>

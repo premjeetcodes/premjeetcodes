@@ -1,7 +1,19 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark" data-palette="violet">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090b14" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          var p = localStorage.getItem('palette') || 'violet';
+          document.documentElement.setAttribute('data-theme', t);
+          document.documentElement.setAttribute('data-palette', p);
+        } catch (e) {}
+      })();
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -9,12 +21,25 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Premjeet Singh — Senior Full Stack Engineer | Backend &amp; AI Systems</title>
     <meta
       name="description"
-      content="Premjeet Singh — Senior Full Stack Engineer specializing in Backend Architecture, Distributed Systems, PHP (Laravel, Slim), Node.js, React, and AI/LLM Systems (RAG, MCP, Voice AI)."
+      content="Premjeet Singh — Senior Full Stack Engineer with 7+ years specializing in Backend Architecture, Distributed Systems, PHP (Laravel, Slim), Node.js, React, and AI/LLM Systems (RAG, Pinecone, MCP, Voice AI)."
     />
-    <title>Premjeet Singh — Senior Full Stack Engineer | Backend & AI Systems</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Premjeet Singh — Senior Full Stack Engineer | Backend & AI Systems" />
+    <meta
+      property="og:description"
+      content="7+ years architecting scalable distributed backends, RESTful microservices, enterprise CRMs, and production AI systems (RAG, MCP, Voice AI)."
+    />
+    <meta property="og:image" content="/images/project-rag.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Premjeet Singh — Senior Full Stack Engineer | Backend & AI Systems" />
+    <meta
+      name="twitter:description"
+      content="Backend Architecture, Distributed Systems, PHP (Laravel, Slim), Node.js, React, and AI/LLM Systems (RAG, Pinecone, MCP, Voice AI)."
+    />
+    <meta name="twitter:image" content="/images/project-rag.webp" />
   </head>
   <body>
     <div id="root"></div>

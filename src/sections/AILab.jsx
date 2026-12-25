@@ -21,11 +21,16 @@ const AILab = () => {
   const [result, setResult] = useState(() => retrieveChunks(QUICK_PROMPTS[0]));
   const [streamedText, setStreamedText] = useState(() => retrieveChunks(QUICK_PROMPTS[0]).answer);
   const [isRunning, setIsRunning] = useState(false);
-  const timersRef = useRef([]);
+  const timeoutsRef = useRef([]);
+  const intervalRef = useRef(null);
 
   const clearTimers = () => {
-    timersRef.current.forEach((id) => clearTimeout(id));
-    timersRef.current = [];
+    timeoutsRef.current.forEach((id) => clearTimeout(id));
+    timeoutsRef.current = [];
+    if (intervalRef.current) {
+      clearInterval(intervalRef.current);
+      intervalRef.current = null;
+    }
   };
 
   useEffect(() => () => clearTimers(), []);
@@ -54,24 +59,24 @@ const AILab = () => {
     setEmbedding(nextEmb);
     setResult(nextRes);
 
-    timersRef.current.push(setTimeout(() => setStage(1), 280));
-    timersRef.current.push(setTimeout(() => setStage(2), 580));
-    timersRef.current.push(
+    timeoutsRef.current.push(setTimeout(() => setStage(1), 280));
+    timeoutsRef.current.push(setTimeout(() => setStage(2), 580));
+    timeoutsRef.current.push(
       setTimeout(() => {
         setStage(3);
         const words = nextRes.answer.split(' ');
         let idx = 0;
-        const interval = setInterval(() => {
+        intervalRef.current = setInterval(() => {
           idx += 2;
           if (idx >= words.length) {
             setStreamedText(nextRes.answer);
             setIsRunning(false);
-            clearInterval(interval);
+            clearInterval(intervalRef.current);
+            intervalRef.current = null;
           } else {
             setStreamedText(words.slice(0, idx).join(' '));
           }
         }, 32);
-        timersRef.current.push(interval);
       }, 860)
     );
   };

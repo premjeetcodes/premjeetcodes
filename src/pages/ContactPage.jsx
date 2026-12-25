@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, Phone, MapPin, Send, CheckCircle2 } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, CheckCircle2, Copy, Check } from 'lucide-react';
 import { FaGithub, FaLinkedinIn, FaWhatsapp } from 'react-icons/fa';
 import AnimatedSection from '../components/AnimatedSection';
 import GlowButton from '../components/GlowButton';
@@ -10,6 +10,17 @@ const ContactPage = () => {
   const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
+  const [copiedEmail, setCopiedEmail] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 1800);
+    } catch {
+      // ignore if clipboard blocked
+    }
+  };
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -95,6 +106,10 @@ const ContactPage = () => {
             </div>
 
             <div className="contact-social-row">
+              <button type="button" onClick={handleCopyEmail} className="contact-social-btn" style={{ cursor: 'pointer' }}>
+                {copiedEmail ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
+                {copiedEmail ? 'Email Copied' : 'Copy Email'}
+              </button>
               <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="contact-social-btn">
                 <FaLinkedinIn size={16} aria-hidden="true" /> LinkedIn
               </a>

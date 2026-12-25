@@ -78,7 +78,8 @@
   transition: background-color var(--transition-fast);
 }
 
-.cmd-item:hover {
+.cmd-item:hover,
+.cmd-item.active {
   background: var(--accent-primary-soft);
 }
 

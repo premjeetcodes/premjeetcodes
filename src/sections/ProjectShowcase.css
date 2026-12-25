@@ -56,7 +56,7 @@
 }
 
 .showcase-card:first-child:nth-last-child(odd) .showcase-media {
-  aspect-ratio: 21 / 8;
+  aspect-ratio: 21 / 9;
 }
 
 .showcase-img {
