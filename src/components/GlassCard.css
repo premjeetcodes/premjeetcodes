@@ -1,64 +1,21 @@
-@property --border-angle {
-  syntax: '<angle>';
-  initial-value: 0deg;
-  inherits: false;
-}
-
 .glass-card {
-  padding: 2rem;
-  transition: all 0.3s ease;
+  padding: 1.75rem;
   position: relative;
-}
-
-/* The running gradient border using mask */
-.glass-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 2px;
-  /* border thickness */
-
-  /* Fallback for non-supporting browsers */
-  background: conic-gradient(from 0deg,
-      transparent 0%,
-      transparent 20%,
-      var(--accent-blue-light) 40%,
-      var(--accent-blue) 50%,
-      var(--accent-orange) 60%,
-      var(--accent-orange-light) 80%,
-      transparent 100%);
-
-  background: conic-gradient(from var(--border-angle, 0deg),
-      transparent 0%,
-      transparent 20%,
-      var(--accent-blue-light) 40%,
-      var(--accent-blue) 50%,
-      var(--accent-orange) 60%,
-      var(--accent-orange-light) 80%,
-      transparent 100%);
-
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-
-  animation: spin-border-angle 8s linear infinite;
-  pointer-events: none;
-}
-
-@keyframes spin-border-angle {
-  to {
-    --border-angle: 360deg;
-  }
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
 }
 
 .glass-card.hover-effect:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--glass-shadow), 0 0 20px var(--accent-blue-glow);
+  transform: translateY(-3px);
+  border-color: var(--border-highlight);
+  box-shadow: 0 18px 40px -18px rgba(2, 6, 23, 0.72), 0 0 0 1px rgba(59, 130, 246, 0.18);
 }
 
-.glass-card.hover-effect:hover::before {
-  animation-duration: 4s;
+[data-theme="light"] .glass-card.hover-effect:hover {
+  box-shadow: 0 16px 32px -16px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(29, 78, 216, 0.14);
 }

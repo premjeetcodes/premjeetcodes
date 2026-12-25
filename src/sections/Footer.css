@@ -1,223 +1,159 @@
 .footer-section {
-  padding: 4rem 0 2rem;
-  margin-top: 4rem;
-  border-top: 1px solid var(--glass-border);
-  background: linear-gradient(180deg, transparent, var(--glass-bg));
-  position: relative;
-  overflow: hidden;
+  padding: 3rem 0 2.25rem;
+  margin-top: 3rem;
 }
 
 .footer-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 3rem;
-  padding: 3rem;
-  border-radius: 24px;
-}
-
-.brand-col {
-  grid-column: span 1;
-}
-
-@media (min-width: 1024px) {
-  .brand-col {
-    grid-column: span 2;
-  }
+  grid-template-columns: 1.8fr 1fr 1.1fr 1.4fr;
+  gap: 2.25rem;
+  padding: 2.5rem;
+  border-radius: var(--radius-xl);
 }
 
 .footer-logo {
-  font-size: 1.5rem;
-  font-weight: 700;
-  font-family: var(--font-heading);
-  text-decoration: none;
-  color: var(--text-primary);
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.65rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
   margin-bottom: 1rem;
 }
 
 .footer-desc {
   color: var(--text-secondary);
-  font-size: 0.95rem;
-  line-height: 1.6;
-  margin-bottom: 1.5rem;
-  max-width: 350px;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  margin-bottom: 1.25rem;
+  max-width: 360px;
 }
 
 .verified-badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 1rem;
-  background: var(--glass-bg);
-  border-radius: 50px;
-  font-size: 0.85rem;
-  color: var(--text-secondary);
-  border: 1px solid var(--glass-border);
-  margin-bottom: 1.5rem;
+  gap: 0.45rem;
+  padding: 0.35rem 0.75rem;
+  background: var(--accent-emerald-soft);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: var(--radius-full);
+  font-size: 0.74rem;
+  color: var(--accent-emerald);
+  margin-bottom: 1.25rem;
+}
+
+.badge-emerald {
+  color: var(--accent-emerald);
 }
 
 .footer-socials {
   display: flex;
-  gap: 1rem;
+  gap: 0.6rem;
 }
 
 .social-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  display: flex;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-md);
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: white;
-  font-size: 1.2rem;
-  transition: transform 0.3s ease;
-  text-decoration: none;
+  color: var(--text-secondary);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  transition: color var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast);
 }
 
 .social-icon:hover {
-  transform: translateY(-5px);
-}
-
-.social-icon.whatsapp {
-  background-color: #25d366;
-  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
-}
-
-.social-icon.linkedin {
-  background-color: #0077b5;
-  box-shadow: 0 4px 15px rgba(0, 119, 181, 0.3);
-}
-
-.social-icon.github {
-  background-color: #333;
-  box-shadow: 0 4px 15px rgba(51, 51, 51, 0.3);
-}
-
-.social-icon.instagram {
-  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
-  box-shadow: 0 4px 15px rgba(220, 39, 67, 0.3);
-}
-
-[data-theme="dark"] .social-icon.github {
-  background-color: #ffffff;
-  color: #333;
-  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+  color: var(--accent-blue-light);
+  border-color: var(--border-highlight);
+  background: var(--accent-blue-soft);
 }
 
 .footer-heading {
-  font-size: 1.1rem;
-  margin-bottom: 1.5rem;
-  color: var(--text-primary);
+  font-size: 0.9rem;
   font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
 }
 
 .footer-links {
   display: flex;
   flex-direction: column;
-  gap: 0.8rem;
+  gap: 0.6rem;
 }
 
-.footer-links li a {
+.footer-links a {
   color: var(--text-secondary);
-  font-size: 0.95rem;
-  transition: all 0.3s ease;
+  font-size: 0.9rem;
+  transition: color var(--transition-fast);
 }
 
-.footer-links li a:hover {
+.footer-links a:hover {
   color: var(--accent-blue-light);
-  padding-left: 5px;
 }
 
 .contact-info {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.7rem;
 }
 
 .contact-link {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 0.8rem;
+  gap: 0.6rem;
   color: var(--text-secondary);
-  font-size: 0.95rem;
-  transition: color 0.3s ease;
+  font-size: 0.87rem;
+  word-break: break-word;
+}
+
+.contact-link svg {
+  color: var(--accent-blue-light);
+  flex-shrink: 0;
 }
 
 .contact-link[href]:hover {
-  color: var(--accent-blue-light);
-}
-
-.footer-features {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1.5rem;
-  margin-top: 3rem;
-  padding: 2rem 0;
-  border-top: 1px dashed var(--glass-border);
-  border-bottom: 1px dashed var(--glass-border);
-}
-
-.feature-badge {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.9rem;
-  color: var(--text-secondary);
-  background: var(--bg-secondary);
-  padding: 0.5rem 1rem;
-  border-radius: 8px;
+  color: var(--text-primary);
 }
 
 .footer-bottom {
   display: flex;
-  flex-direction: column;
-  align-items: center;
   justify-content: space-between;
-  margin-top: 2rem;
-  color: var(--text-muted);
-  font-size: 0.9rem;
-  gap: 1rem;
-}
-
-@media (min-width: 768px) {
-  .footer-bottom {
-    flex-direction: row;
-  }
-}
-
-.proudly-indian {
-  display: flex;
   align-items: center;
-  gap: 0.5rem;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding: 0 0.5rem;
+  font-size: 0.84rem;
+  color: var(--text-muted);
 }
 
-.proudly-indian .divider {
-  color: var(--glass-border);
+.footer-bottom p {
+  color: var(--text-muted);
+  margin: 0;
 }
 
-@media (max-width: 768px) {
-  .footer-section {
-    padding: 2rem 0 1rem;
-    margin-top: 2rem;
+.footer-stack-note {
+  font-size: 0.76rem;
+}
+
+@media (max-width: 1024px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  
+}
+
+@media (max-width: 640px) {
   .footer-grid {
     grid-template-columns: 1fr;
-    padding: 1.5rem;
-    gap: 2rem;
+    padding: 1.75rem 1.35rem;
   }
-  
-  .footer-features {
-    padding: 1.5rem 0;
-    gap: 1rem;
+
+  .footer-bottom {
     flex-direction: column;
     align-items: flex-start;
-  }
-  
-  .contact-link {
-    word-break: break-word;
   }
 }

@@ -1,105 +1,40 @@
 .floating-socials {
   position: fixed;
-  bottom: 2rem;
-  right: 2rem;
-  z-index: 9999;
+  left: 1.25rem;
+  bottom: 1.5rem;
+  z-index: 900;
   display: flex;
   flex-direction: column;
-  gap: 1.2rem;
+  gap: 0.45rem;
+  padding: 0.4rem;
+  border-radius: var(--radius-full);
+  background: var(--glass-bg);
+  border: 1px solid var(--border-color);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
 }
 
 .floating-btn {
-  position: relative;
-  display: flex;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  text-decoration: none;
-  transition: transform 0.3s ease;
+  color: var(--text-secondary);
+  background: transparent;
+  transition: background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
 }
 
 .floating-btn:hover {
-  transform: scale(1.1) translateY(-5px);
+  background: var(--accent-primary-soft);
+  color: var(--accent-secondary-light);
+  transform: translateY(-1px);
 }
 
-.icon-wrapper {
-  color: white;
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  z-index: 2;
-}
-
-.pulse {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  z-index: 1;
-  animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
-}
-
-/* WhatsApp Colors */
-.whatsapp .icon-wrapper {
-  background-color: #25d366;
-  box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
-}
-.whatsapp .pulse { background-color: #25d366; }
-
-/* LinkedIn Colors */
-.linkedin .icon-wrapper {
-  background-color: #0077b5;
-  box-shadow: 0 4px 20px rgba(0, 119, 181, 0.4);
-}
-.linkedin .pulse { background-color: #0077b5; animation-delay: 0.6s; }
-
-/* GitHub Colors */
-.github .icon-wrapper {
-  background-color: #333;
-  box-shadow: 0 4px 20px rgba(51, 51, 51, 0.4);
-}
-.github .pulse { background-color: #333; animation-delay: 1.2s; }
-
-/* Instagram Colors */
-.instagram .icon-wrapper {
-  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
-  box-shadow: 0 4px 20px rgba(220, 39, 67, 0.4);
-}
-.instagram .pulse { background-color: #dc2743; animation-delay: 1.8s; }
-
-[data-theme="dark"] .github .icon-wrapper {
-  background-color: #ffffff;
-  color: #333;
-  box-shadow: 0 4px 20px rgba(255, 255, 255, 0.2);
-}
-[data-theme="dark"] .github .pulse {
-  background-color: #ffffff;
-}
-
-@keyframes pulse-ring {
-  0% { transform: scale(1); opacity: 0.8; }
-  100% { transform: scale(1.6); opacity: 0; }
-}
-
-@media (max-width: 768px) {
+@media (max-width: 1180px) {
   .floating-socials {
-    bottom: 5rem; /* Moved up to prevent hiding behind mobile browser UI */
-    right: 1.2rem;
-    gap: 1rem;
-    z-index: 999999; /* Ensure it stays on top */
-  }
-  
-  .icon-wrapper {
-    width: 44px;
-    height: 44px;
-  }
-  
-  .floating-btn svg {
-    transform: scale(0.85);
+    display: none;
   }
 }

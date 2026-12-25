@@ -1,15 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink, Link } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Search } from 'lucide-react';
 import GlowButton from './GlowButton';
 import ThemeToggle from './ThemeToggle';
+import PaletteSwitcher from './PaletteSwitcher';
 import './Navbar.css';
 
 const navLinks = [
   { name: 'Home', path: '/' },
+  { name: 'AI Lab', path: '/#ai-lab' },
+  { name: 'Experience', path: '/#experience' },
+  { name: 'Projects', path: '/portfolio' },
   { name: 'About', path: '/about' },
-  { name: 'Services', path: '/services' },
-  { name: 'Portfolio', path: '/portfolio' },
   { name: 'Contact', path: '/contact' },
 ];
 
@@ -18,69 +20,115 @@ const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-    window.addEventListener('scroll', handleScroll);
+    const handleScroll = () => setIsScrolled(window.scrollY > 24);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    document.body.style.overflow = isMobileMenuOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isMobileMenuOpen]);
+
   const closeMenu = () => setIsMobileMenuOpen(false);
+  const openPalette = () => window.dispatchEvent(new CustomEvent('open-command-palette'));
 
   return (
-    <nav className={`navbar ${isScrolled ? 'scrolled' : ''}`}>
+    <header className={`navbar ${isScrolled ? 'scrolled' : ''}`}>
       <div className="container navbar-container">
-        <Link to="/" className="navbar-logo" onClick={closeMenu}>
-          <span className="text-gradient-blue">&lt;PS&gt;</span>
+        <Link to="/" className="navbar-logo" onClick={closeMenu} aria-label="Premjeet Singh Home">
+          <span className="logo-badge mono">&lt;PS/&gt;</span>
+          <span className="logo-wordmark">Premjeet Singh</span>
         </Link>
 
-        <div className="desktop-menu">
-          {navLinks.map((link) => (
-            <NavLink 
-              key={link.name} 
-              to={link.path} 
-              className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
-            >
-              {link.name}
-            </NavLink>
-          ))}
-        </div>
+        <nav className="desktop-menu" aria-label="Primary navigation">
+          {navLinks.map((link) =>
+            link.path.includes('#') ? (
+              <Link key={link.name} to={link.path} className="nav-link">
+                {link.name}
+              </Link>
+            ) : (
+              <NavLink
+                key={link.name}
+                to={link.path}
+                end={link.path === '/'}
+                className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+              >
+                {link.name}
+              </NavLink>
+            )
+          )}
+        </nav>
 
-        <div className="navbar-actions desktop-menu" style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+        <div className="navbar-actions desktop-actions">
+          <button
+            type="button"
+            className="cmd-trigger mono"
+            onClick={openPalette}
+            aria-label="Open command palette (Ctrl+K)"
+            title="Command palette (Ctrl+K)"
+          >
+            <Search size={13} aria-hidden="true" />
+            <span>⌘K</span>
+          </button>
+          <PaletteSwitcher />
           <ThemeToggle />
           <Link to="/contact">
-            <GlowButton>Get Started</GlowButton>
+            <GlowButton>Connect</GlowButton>
           </Link>
         </div>
 
-        <button 
-          className="mobile-menu-toggle" 
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-        >
-          {isMobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
-        </button>
-      </div>
-
-      {/* Mobile Menu */}
-      <div className={`mobile-menu ${isMobileMenuOpen ? 'open' : ''}`}>
-        {navLinks.map((link) => (
-          <NavLink 
-            key={link.name} 
-            to={link.path} 
-            className={({ isActive }) => `mobile-nav-link ${isActive ? 'active' : ''}`}
-            onClick={closeMenu}
+        <div className="mobile-controls">
+          <ThemeToggle />
+          <button
+            type="button"
+            className="mobile-menu-toggle"
+            onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+            aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-nav-drawer"
           >
-            {link.name}
-          </NavLink>
-        ))}
-        <div className="mobile-menu-actions" style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
-           <ThemeToggle />
-           <Link to="/contact" onClick={closeMenu}>
-              <GlowButton>Get Started</GlowButton>
-           </Link>
+            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
         </div>
       </div>
-    </nav>
+
+      <nav
+        id="mobile-nav-drawer"
+        className={`mobile-menu ${isMobileMenuOpen ? 'open' : ''}`}
+        aria-label="Mobile navigation"
+        aria-hidden={!isMobileMenuOpen}
+      >
+        {navLinks.map((link) =>
+          link.path.includes('#') ? (
+            <Link key={link.name} to={link.path} className="mobile-nav-link" onClick={closeMenu}>
+              {link.name}
+            </Link>
+          ) : (
+            <NavLink
+              key={link.name}
+              to={link.path}
+              end={link.path === '/'}
+              className={({ isActive }) => `mobile-nav-link ${isActive ? 'active' : ''}`}
+              onClick={closeMenu}
+            >
+              {link.name}
+            </NavLink>
+          )
+        )}
+        <div className="mobile-palette-row">
+          <span className="mono mobile-palette-label">Palette</span>
+          <PaletteSwitcher />
+        </div>
+        <div className="mobile-menu-actions">
+          <Link to="/contact" onClick={closeMenu}>
+            <GlowButton className="full-width">Hire / Connect</GlowButton>
+          </Link>
+        </div>
+      </nav>
+    </header>
   );
 };
 

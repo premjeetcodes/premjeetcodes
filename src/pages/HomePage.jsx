@@ -1,27 +1,39 @@
 import React from 'react';
 import Hero from '../sections/Hero';
 import Clients from '../sections/Clients';
+import AILab from '../sections/AILab';
+import Experience from '../sections/Experience';
+import ProjectShowcase from '../sections/ProjectShowcase';
+import TechStack from '../sections/TechStack';
+import ImpactMetrics from '../sections/ImpactMetrics';
 import Services from '../sections/Services';
-import PortfolioHighlights from '../sections/PortfolioHighlights';
 import About from '../sections/About';
-import Testimonials from '../sections/Testimonials';
 import FAQ from '../sections/FAQ';
 import CommunityCTA from '../sections/CommunityCTA';
-import ProjectShowcase from '../sections/ProjectShowcase';
 
 const HomePage = () => {
   return (
     <>
       <Hero />
       <Clients />
-      <Services />
+      <AILab />
+      <Experience />
       <ProjectShowcase />
-      <PortfolioHighlights />
+      <ImpactMetrics />
+      <TechStack />
+      <Services />
       <div className="container">
-        <h2 className="section-title" style={{ marginTop: '4rem' }}>Why <span className="text-gradient-blue">Choose Us</span></h2>
+        <div className="section-header-center" style={{ marginTop: '2rem', marginBottom: '0.5rem' }}>
+          <span className="section-eyebrow">Approach</span>
+          <h2 className="section-title">
+            Engineering <span className="text-gradient-blue">Pillars</span>
+          </h2>
+          <p className="section-subtitle">
+            Core foundations I bring to senior backend, full stack, and AI systems teams.
+          </p>
+        </div>
       </div>
       <About />
-      <Testimonials />
       <FAQ />
       <CommunityCTA />
     </>

@@ -1,45 +1,72 @@
-.tech-grid {
+.skills-matrix-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 1.5rem;
-  margin-top: 3rem;
-  padding: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
 }
 
-.tech-item {
+.skill-group-card {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 1.5rem 1rem;
   gap: 1rem;
-  border-radius: 16px;
-  cursor: pointer;
 }
 
-.tech-logo {
-  font-size: 2.5rem;
-  font-weight: bold;
+.skill-group-card.highlight-ai {
+  border-color: rgba(249, 115, 22, 0.35);
+}
+
+.skill-group-header {
   display: flex;
   align-items: center;
+  gap: 0.65rem;
+}
+
+.skill-group-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
+  background: var(--accent-blue-soft);
+  color: var(--accent-blue-light);
+  border: 1px solid var(--border-highlight);
 }
 
-.tech-initial {
-  display: inline-block;
-  width: 60px;
-  height: 60px;
-  line-height: 56px;
-  text-align: center;
-  border: 2px solid;
-  border-radius: 12px;
-  font-size: 1.5rem;
+.skill-group-card.highlight-ai .skill-group-icon {
+  background: var(--accent-orange-soft);
+  color: var(--accent-orange-light);
+  border-color: rgba(249, 115, 22, 0.35);
+}
+
+.skill-group-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.skill-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.skill-pill {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
   background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--radius-sm);
+  transition: border-color var(--transition-fast), color var(--transition-fast);
 }
 
-.tech-name {
-  font-size: 0.9rem;
-  font-weight: 500;
+.skill-pill:hover {
+  border-color: var(--border-highlight);
   color: var(--text-primary);
-  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .skills-matrix-grid {
+    grid-template-columns: 1fr;
+  }
 }

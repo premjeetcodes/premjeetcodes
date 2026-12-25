@@ -4,18 +4,17 @@ import './ThemeToggle.css';
 
 const ThemeToggle = () => {
   const [isDark, setIsDark] = useState(() => {
-    // Check local storage or system preference on initial load
     const savedTheme = localStorage.getItem('theme');
     if (savedTheme) {
       return savedTheme === 'dark';
     }
-    return window.matchMedia('(prefers-color-scheme: dark)').matches;
+    return true; // Default to OLED/Slate dark mode for developer portfolio
   });
 
   useEffect(() => {
     const root = document.documentElement;
     if (isDark) {
-      root.removeAttribute('data-theme');
+      root.setAttribute('data-theme', 'dark');
       localStorage.setItem('theme', 'dark');
     } else {
       root.setAttribute('data-theme', 'light');
@@ -23,13 +22,15 @@ const ThemeToggle = () => {
     }
   }, [isDark]);
 
-  const toggleTheme = () => {
-    setIsDark(!isDark);
-  };
-
   return (
-    <button className="theme-toggle-btn" onClick={toggleTheme} aria-label="Toggle Theme">
-      {isDark ? <Sun size={20} className="icon-sun" /> : <Moon size={20} className="icon-moon" />}
+    <button
+      type="button"
+      className="theme-toggle-btn"
+      onClick={() => setIsDark((prev) => !prev)}
+      aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+      title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+    >
+      {isDark ? <Sun size={18} className="icon-sun" aria-hidden="true" /> : <Moon size={18} className="icon-moon" aria-hidden="true" />}
     </button>
   );
 };

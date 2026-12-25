@@ -1,51 +1,78 @@
 .glow-button {
   position: relative;
-  display: inline-block;
-  padding: 1px;
-  border-radius: 8px;
-  background: linear-gradient(90deg, var(--accent-blue), var(--accent-orange));
-  border: none;
-  cursor: pointer;
-  outline: none;
-  transition: all 0.3s ease;
-  overflow: hidden;
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: 1rem;
-}
-
-.glow-button.primary {
-  box-shadow: 0 0 15px var(--accent-blue-glow);
-}
-
-.glow-button.primary:hover {
-  box-shadow: 0 0 25px var(--accent-blue-glow), 0 0 10px var(--accent-orange-glow);
-}
-
-.glow-button.secondary {
-  background: var(--glass-border);
-  box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
-}
-
-.glow-button.secondary:hover {
-  background: linear-gradient(90deg, var(--accent-blue), var(--accent-orange));
-  box-shadow: 0 0 15px var(--accent-blue-glow);
-}
-
-.glow-button-content {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  padding: 0.8rem 2rem;
-  background: var(--bg-tertiary);
-  border-radius: 7px;
-  color: var(--text-primary);
-  transition: background 0.3s ease;
-  height: 100%;
+  padding: 0;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.92rem;
+  line-height: 1;
+  transition: transform var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+  white-space: nowrap;
+}
+
+.glow-button.full-width {
   width: 100%;
 }
 
-.glow-button:hover .glow-button-content {
-  background: var(--bg-tertiary);
+.glow-button-content {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.78rem 1.35rem;
+  border-radius: inherit;
+  width: 100%;
+}
+
+.glow-button.primary {
+  background: var(--accent-blue);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 8px 20px -10px rgba(37, 99, 235, 0.75);
+}
+
+.glow-button.primary:hover {
+  background: var(--accent-blue-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px -10px rgba(37, 99, 235, 0.85);
+}
+
+.glow-button.accent {
+  background: var(--accent-orange);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 8px 20px -10px rgba(234, 88, 12, 0.65);
+}
+
+.glow-button.accent:hover {
+  background: #c2410c;
+  transform: translateY(-1px);
+}
+
+.glow-button.secondary {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+  backdrop-filter: blur(8px);
+}
+
+.glow-button.secondary:hover {
+  border-color: var(--border-highlight);
+  background: var(--bg-muted);
+  transform: translateY(-1px);
+}
+
+.glow-button:active {
+  transform: translateY(0);
+}
+
+.glow-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
 }

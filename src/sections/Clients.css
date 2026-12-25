@@ -1,69 +1,71 @@
 .clients-section {
-  padding: 3rem 0;
-  background: var(--bg-tertiary);
+  padding: 2rem 0;
+  background: var(--bg-secondary);
   border-top: 1px solid var(--border-color);
   border-bottom: 1px solid var(--border-color);
-  overflow: hidden;
 }
 
 .clients-heading {
   text-align: center;
   color: var(--text-muted);
-  font-size: 0.9rem;
+  font-size: 0.74rem;
   text-transform: uppercase;
-  letter-spacing: 2px;
-  margin-bottom: 2rem;
+  letter-spacing: 0.1em;
+  margin-bottom: 1.25rem;
 }
 
-.clients-marquee {
-  width: 100%;
-  overflow: hidden;
-  position: relative;
+.clients-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.85rem;
 }
 
-.clients-marquee::before,
-.clients-marquee::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  width: 100px;
-  height: 100%;
-  z-index: 2;
-}
-
-.clients-marquee::before {
-  left: 0;
-  background: linear-gradient(to right, var(--bg-tertiary), transparent);
-}
-
-.clients-marquee::after {
-  right: 0;
-  background: linear-gradient(to left, var(--bg-tertiary), transparent);
-}
-
-.clients-track {
-  display: flex;
-  width: max-content;
-  animation: scroll 20s linear infinite;
-  gap: 4rem;
-}
-
-.client-logo {
+.client-chip {
   display: flex;
   align-items: center;
-  gap: 0.8rem;
-  color: var(--text-secondary);
+  gap: 0.65rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+}
+
+.client-chip-icon {
+  color: var(--accent-blue-light);
+  flex-shrink: 0;
+}
+
+.client-chip > div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.client-name {
+  font-size: 0.82rem;
   font-weight: 600;
-  font-size: 1.2rem;
-  opacity: 0.6;
-  transition: opacity 0.3s ease;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.client-logo:hover {
-  opacity: 1;
+.client-detail {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-@keyframes scroll {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(calc(-50% - 2rem)); }
+@media (max-width: 1100px) {
+  .clients-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .clients-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }

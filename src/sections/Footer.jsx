@@ -1,122 +1,93 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { CheckCircle2, Globe, Mail, Phone, Code, MapPin, ShieldCheck, Zap, Cpu, Briefcase } from 'lucide-react';
-import { FaWhatsapp, FaLinkedinIn, FaGithub, FaInstagram } from 'react-icons/fa';
-import AnimatedBlocks from '../components/AnimatedBlocks';
+import { Mail, Phone, MapPin, ShieldCheck } from 'lucide-react';
+import { FaWhatsapp, FaLinkedinIn, FaGithub } from 'react-icons/fa';
+import { profile } from '../data/profileData';
 import './Footer.css';
 
 const Footer = () => {
   return (
     <footer className="footer-section">
-      {/* <AnimatedBlocks variant={6} /> */}
       <div className="container">
-
-        {/* Main Footer Content */}
         <div className="footer-grid glass-panel">
-
-          {/* Column 1: Brand Info */}
           <div className="footer-col brand-col">
             <Link to="/" className="footer-logo">
-              <span className="text-gradient-blue">&lt;PS&gt;</span> Premjeet Singh
+              <span className="logo-badge mono">{profile.shortName}</span>
+              <span>{profile.name}</span>
             </Link>
             <p className="footer-desc">
-              I build websites & applications for impact. With 7+ years of experience, I craft scalable solutions and AI-integrated workflows.
+              {profile.headlineRole}. Architecting scalable distributed backends, RESTful microservices, and production AI systems with 7+ years of experience.
             </p>
-            <div className="verified-badge">
-              <ShieldCheck size={18} className="text-gradient-orange" />
-              <span>Available for new opportunities</span>
+            <div className="verified-badge mono">
+              <ShieldCheck size={15} className="badge-emerald" aria-hidden="true" />
+              <span>Available for Senior Engineering roles</span>
             </div>
-            
+
             <div className="footer-socials">
-              <a href="https://github.com/premjeetcodes" target="_blank" rel="noreferrer" className="social-icon github" aria-label="GitHub">
-                <FaGithub />
+              <a href={profile.github} target="_blank" rel="noopener noreferrer" className="social-icon" aria-label="GitHub">
+                <FaGithub size={18} aria-hidden="true" />
               </a>
-              <a href="https://www.instagram.com/premjeetcodes/" target="_blank" rel="noreferrer" className="social-icon instagram" aria-label="Instagram">
-                <FaInstagram />
+              <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="social-icon" aria-label="LinkedIn">
+                <FaLinkedinIn size={17} aria-hidden="true" />
               </a>
-              <a href="https://linkedin.com/in/premjeet-dev" target="_blank" rel="noreferrer" className="social-icon linkedin" aria-label="LinkedIn">
-                <FaLinkedinIn />
+              <a href={profile.whatsapp} target="_blank" rel="noopener noreferrer" className="social-icon" aria-label="WhatsApp">
+                <FaWhatsapp size={19} aria-hidden="true" />
               </a>
-              <a href="https://wa.me/918851961652" target="_blank" rel="noreferrer" className="social-icon whatsapp" aria-label="WhatsApp">
-                <FaWhatsapp />
+              <a href={profile.emailHref} className="social-icon" aria-label="Email">
+                <Mail size={17} aria-hidden="true" />
               </a>
             </div>
           </div>
 
-          {/* Column 2: What We Do */}
           <div className="footer-col">
-            <h4 className="footer-heading">What We Do</h4>
+            <h4 className="footer-heading">Navigation</h4>
             <ul className="footer-links">
-              <li><Link to="/services">Website Development</Link></li>
-              <li><Link to="/services">App Development</Link></li>
-              <li><Link to="/services">Software Development</Link></li>
-              <li><Link to="/services">Graphic Design</Link></li>
-              <li><Link to="/services">SEO & SEM</Link></li>
-              <li><Link to="/services">SMM & SMO</Link></li>
-            </ul>
-          </div>
-
-          {/* Column 3: Quick Links */}
-          <div className="footer-col">
-            <h4 className="footer-heading">PremjeetCodes</h4>
-            <ul className="footer-links">
-              <li><Link to="/about">About Us</Link></li>
-              <li><Link to="/services">Services</Link></li>
-              <li><Link to="/blogs">Blogs</Link></li>
+              <li><Link to="/">Home</Link></li>
+              <li><Link to="/about">About</Link></li>
+              <li><Link to="/#experience">Experience</Link></li>
+              <li><Link to="/portfolio">Projects</Link></li>
+              <li><Link to="/services">Capabilities</Link></li>
               <li><Link to="/contact">Contact</Link></li>
-              <li><Link to="/refund-policy">Refund Policy</Link></li>
-              <li><Link to="/terms">Terms & Conditions</Link></li>
             </ul>
           </div>
 
-          {/* Column 4: Contact Us */}
           <div className="footer-col">
-            <h4 className="footer-heading">Contact Me</h4>
+            <h4 className="footer-heading">Specializations</h4>
+            <ul className="footer-links">
+              <li><Link to="/services">Backend &amp; Microservices</Link></li>
+              <li><Link to="/services">RAG, Pinecone &amp; MCP</Link></li>
+              <li><Link to="/services">Enterprise CRM &amp; ERP</Link></li>
+              <li><Link to="/services">Database &amp; Redis Tuning</Link></li>
+              <li><Link to="/services">AWS, GCP &amp; CI/CD</Link></li>
+            </ul>
+          </div>
+
+          <div className="footer-col">
+            <h4 className="footer-heading">Contact</h4>
             <div className="contact-info">
-              <a href="tel:+918851961652" className="contact-link">
-                <Phone className="text-gradient-blue" size={18} /> +91 8851961652
+              <a href={profile.phoneHref} className="contact-link mono">
+                <Phone size={15} aria-hidden="true" /> {profile.phone}
               </a>
-              <a href="mailto:premjeet121997@gmail.com" className="contact-link">
-                <Mail className="text-gradient-blue" size={18} /> premjeet121997@gmail.com
+              <a href={profile.emailHref} className="contact-link">
+                <Mail size={15} aria-hidden="true" /> {profile.email}
               </a>
-              <a href="https://linkedin.com/in/premjeet-dev" target="_blank" rel="noreferrer" className="contact-link">
-                <Briefcase className="text-gradient-blue" size={18} /> LinkedIn
+              <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="contact-link">
+                <FaLinkedinIn size={15} aria-hidden="true" /> {profile.linkedinLabel}
               </a>
-              <a href="https://github.com/premjeetcodes" target="_blank" rel="noreferrer" className="contact-link">
-                <Code className="text-gradient-blue" size={18} /> GitHub
+              <a href={profile.github} target="_blank" rel="noopener noreferrer" className="contact-link">
+                <FaGithub size={15} aria-hidden="true" /> {profile.githubLabel}
               </a>
               <div className="contact-link">
-                <MapPin className="text-gradient-blue" size={18} /> New Delhi, India
+                <MapPin size={15} aria-hidden="true" /> {profile.location}
               </div>
             </div>
           </div>
-
         </div>
 
-        {/* Tools / Features Bottom Bar */}
-        <div className="footer-features">
-          <div className="feature-badge">
-            <Zap size={16} className="text-gradient-orange" /> Fast Development
-          </div>
-          <div className="feature-badge">
-            <ShieldCheck size={16} className="text-gradient-blue" /> Lifetime Support
-          </div>
-          <div className="feature-badge">
-            <CheckCircle2 size={16} className="text-gradient-orange" /> Good Performance
-          </div>
-          <div className="feature-badge">
-            <Cpu size={16} className="text-gradient-blue" /> AI Integrations
-          </div>
-        </div>
-
-        {/* Copyright */}
         <div className="footer-bottom">
-          <p>&copy; {new Date().getFullYear()} PremjeetCodes All Right Reserved.</p>
-          <p className="proudly-indian">
-            <Globe size={14} className="text-gradient-orange" /> India <span className="divider">|</span> Proudly Indian
-          </p>
+          <p>&copy; {new Date().getFullYear()} {profile.name}. All rights reserved.</p>
+          <p className="mono footer-stack-note">Built with React · Vite · Framer Motion</p>
         </div>
-
       </div>
     </footer>
   );

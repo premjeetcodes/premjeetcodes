@@ -1,62 +1,52 @@
 import React from 'react';
-import { FaWhatsapp, FaLinkedinIn, FaGithub, FaInstagram } from 'react-icons/fa';
+import { FaWhatsapp, FaLinkedinIn, FaGithub } from 'react-icons/fa';
+import { Mail } from 'lucide-react';
 import './FloatingSocials.css';
+
+const socials = [
+  {
+    href: 'https://github.com/premjeetcodes',
+    label: 'GitHub profile',
+    icon: <FaGithub size={18} aria-hidden="true" />,
+    external: true,
+  },
+  {
+    href: 'https://linkedin.com/in/premjeet-dev',
+    label: 'LinkedIn profile',
+    icon: <FaLinkedinIn size={17} aria-hidden="true" />,
+    external: true,
+  },
+  {
+    href: 'mailto:premjeet121997@gmail.com',
+    label: 'Send email',
+    icon: <Mail size={17} aria-hidden="true" />,
+    external: false,
+  },
+  {
+    href: 'https://wa.me/918851961652',
+    label: 'Message on WhatsApp',
+    icon: <FaWhatsapp size={19} aria-hidden="true" />,
+    external: true,
+  },
+];
 
 const FloatingSocials = () => {
   return (
-    <div className="floating-socials">
-      <a 
-        href="https://github.com/premjeetcodes" 
-        target="_blank" 
-        rel="noopener noreferrer"
-        className="floating-btn github"
-        aria-label="Check out my GitHub"
-      >
-        <div className="icon-wrapper">
-          <FaGithub size={24} />
-        </div>
-        <div className="pulse"></div>
-      </a>
-
-      <a 
-        href="https://www.instagram.com/premjeetcodes/" 
-        target="_blank" 
-        rel="noopener noreferrer"
-        className="floating-btn instagram"
-        aria-label="Follow me on Instagram"
-      >
-        <div className="icon-wrapper">
-          <FaInstagram size={24} />
-        </div>
-        <div className="pulse"></div>
-      </a>
-
-      <a 
-        href="https://linkedin.com/in/premjeet-dev" 
-        target="_blank" 
-        rel="noopener noreferrer"
-        className="floating-btn linkedin"
-        aria-label="Connect with me on LinkedIn"
-      >
-        <div className="icon-wrapper">
-          <FaLinkedinIn size={22} />
-        </div>
-        <div className="pulse"></div>
-      </a>
-
-      <a 
-        href="https://wa.me/918851961652" 
-        target="_blank" 
-        rel="noopener noreferrer"
-        className="floating-btn whatsapp"
-        aria-label="Chat with me on WhatsApp"
-      >
-        <div className="icon-wrapper">
-          <FaWhatsapp size={26} />
-        </div>
-        <div className="pulse"></div>
-      </a>
-    </div>
+    <aside className="floating-socials" aria-label="Quick contact links">
+      {socials.map((item) => (
+        <a
+          key={item.label}
+          href={item.href}
+          target={item.external ? '_blank' : undefined}
+          rel={item.external ? 'noopener noreferrer' : undefined}
+          className="floating-btn"
+          aria-label={item.label}
+          title={item.label}
+        >
+          {item.icon}
+        </a>
+      ))}
+    </aside>
   );
 };
 
