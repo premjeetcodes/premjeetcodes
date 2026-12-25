@@ -61,13 +61,14 @@ export const RAG_CHUNKS = [
     label: 'Technical Skills Matrix',
     keywords: [
       'skill', 'skills', 'stack', 'tech', 'language', 'languages', 'framework',
-      'frameworks', 'php', 'laravel', 'node', 'nodejs', 'typescript', 'javascript',
-      'react', 'sql', 'postgres', 'postgresql', 'mysql', 'mongo', 'mongodb', 'redis',
-      'aws', 'ec2', 's3', 'gcp', 'cloud', 'docker', 'nginx', 'cicd', 'github',
-      'flowise', 'openai', 'claude', 'solid', 'pattern', 'patterns', 'backend',
+      'frameworks', 'php', 'python', 'laravel', 'node', 'nodejs', 'typescript',
+      'javascript', 'react', 'salesforce', 'sql', 'postgres', 'postgresql', 'mysql',
+      'mongo', 'mongodb', 'redis', 'aws', 'ec2', 's3', 'gcp', 'cloud', 'docker',
+      'nginx', 'cicd', 'github', 'flowise', 'openai', 'claude', 'antigravity',
+      'solid', 'pattern', 'patterns', 'backend',
     ],
     answer:
-      'Core stack: PHP (Laravel, Slim, CodeIgniter), Node.js, Express.js, TypeScript, JavaScript (ES6+), React.js, SQL. AI/LLM: MCP, RAG, Pinecone, OpenAI, Claude, Flowise, Vapi Voice AI, ANAM. Data: PostgreSQL, MySQL, MongoDB, Redis, ElasticSearch. Cloud/DevOps: AWS (EC2, S3), GCP, Docker, GitHub Actions CI/CD, Nginx. Practices: SOLID, design patterns, code reviews, performance tuning, Agile.',
+      'Core stack: PHP (Laravel, Slim, CodeIgniter), Python, Node.js, Express.js, TypeScript, JavaScript (ES6+), React.js, Salesforce, SQL. AI/LLM: MCP, RAG, Pinecone, OpenAI, Claude API, Claude Code, Antigravity, Flowise, Vapi Voice AI, ANAM. Data: PostgreSQL, MySQL, MongoDB, Redis, ElasticSearch. Cloud/DevOps: AWS (EC2, S3), GCP, Docker, GitHub Actions CI/CD, Nginx. Practices: SOLID, design patterns, code reviews, performance tuning, Agile.',
   },
   {
     id: 'resume.contact.info',

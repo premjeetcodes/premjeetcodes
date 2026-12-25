@@ -126,12 +126,12 @@ export const skillCategories = [
   {
     id: 'languages',
     title: 'Languages',
-    skills: ['PHP', 'JavaScript (ES6+)', 'TypeScript', 'SQL', 'Node.js'],
+    skills: ['PHP', 'Python', 'JavaScript (ES6+)', 'TypeScript', 'SQL', 'Node.js'],
   },
   {
     id: 'frameworks',
-    title: 'Frameworks',
-    skills: ['Laravel', 'Slim Framework', 'Express.js', 'CodeIgniter', 'React.js'],
+    title: 'Frameworks & Platforms',
+    skills: ['Laravel', 'Slim Framework', 'Express.js', 'CodeIgniter', 'React.js', 'Salesforce'],
   },
   {
     id: 'ai',
@@ -142,6 +142,8 @@ export const skillCategories = [
       'Pinecone',
       'OpenAI API',
       'Claude API',
+      'Claude Code',
+      'Antigravity',
       'Flowise',
       'Vapi Voice AI',
       'ANAM Video AI',

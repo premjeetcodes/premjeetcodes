@@ -30,9 +30,11 @@ import {
   Feather,
   Compass,
   Waypoints,
+  Orbit,
 } from 'lucide-react';
 import {
   SiPhp,
+  SiPython,
   SiJavascript,
   SiTypescript,
   SiNodedotjs,
@@ -41,6 +43,7 @@ import {
   SiCodeigniter,
   SiReact,
   SiClaude,
+  SiClaudecode,
   SiPostgresql,
   SiMysql,
   SiMongodb,
@@ -55,7 +58,7 @@ import {
   SiJsonwebtokens,
   SiStripe,
 } from 'react-icons/si';
-import { FaAws } from 'react-icons/fa6';
+import { FaAws, FaSalesforce } from 'react-icons/fa6';
 import AnimatedSection from '../components/AnimatedSection';
 import GlassCard from '../components/GlassCard';
 import { skillCategories } from '../data/profileData';
@@ -76,17 +79,19 @@ const categoryIcons = {
 const skillIconMap = {
   // Languages
   PHP: { Icon: SiPhp, color: '#8993be' },
+  Python: { Icon: SiPython, color: '#3776ab' },
   'JavaScript (ES6+)': { Icon: SiJavascript, color: '#f7df1e' },
   TypeScript: { Icon: SiTypescript, color: '#3178c6' },
   SQL: { Icon: Table2, color: '#38bdf8' },
   'Node.js': { Icon: SiNodedotjs, color: '#5fa04e' },
 
-  // Frameworks
+  // Frameworks & Platforms
   Laravel: { Icon: SiLaravel, color: '#ff2d20' },
   'Slim Framework': { Icon: Feather, color: '#719e40' },
   'Express.js': { Icon: SiExpress, color: 'var(--text-primary)' },
   CodeIgniter: { Icon: SiCodeigniter, color: '#ef4223' },
   'React.js': { Icon: SiReact, color: '#61dafb' },
+  Salesforce: { Icon: FaSalesforce, color: '#00a1e0' },
 
   // AI & LLM
   'Model Context Protocol (MCP)': { Icon: Waypoints, color: 'var(--accent-secondary-light)' },
@@ -94,6 +99,8 @@ const skillIconMap = {
   Pinecone: { Icon: Sparkles, color: '#38bdf8' },
   'OpenAI API': { Icon: Bot, color: '#10a37f' },
   'Claude API': { Icon: SiClaude, color: '#d97757' },
+  'Claude Code': { Icon: SiClaudecode, color: '#d97757' },
+  Antigravity: { Icon: Orbit, color: 'var(--accent-secondary-light)' },
   Flowise: { Icon: Workflow, color: '#a78bfa' },
   'Vapi Voice AI': { Icon: AudioLines, color: '#22d3ee' },
   'ANAM Video AI': { Icon: Video, color: '#f472b6' },
