@@ -1,8 +1,8 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
 
-// https://vite.dev/config/
+// Use '/' for Vercel and root hosting; override with --base=/premjeetcodes/ for GitHub Pages
 export default defineConfig({
   plugins: [react()],
-  base: '/premjeetcodes/', // Update this to match your GitHub repository name if different
-})
+  base: process.env.VITE_BASE_PATH || '/',
+});
