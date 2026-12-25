@@ -30,6 +30,7 @@
   background: var(--accent-blue-soft);
   color: var(--accent-blue-light);
   border: 1px solid var(--border-highlight);
+  flex-shrink: 0;
 }
 
 .skill-group-card.highlight-ai .skill-group-icon {
@@ -51,18 +52,26 @@
 }
 
 .skill-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   font-size: 0.78rem;
   color: var(--text-secondary);
   background: var(--bg-secondary);
   border: 1px solid var(--border-color);
-  padding: 0.3rem 0.65rem;
+  padding: 0.34rem 0.68rem;
   border-radius: var(--radius-sm);
-  transition: border-color var(--transition-fast), color var(--transition-fast);
+  transition: border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
 }
 
 .skill-pill:hover {
   border-color: var(--border-highlight);
   color: var(--text-primary);
+  transform: translateY(-1px);
+}
+
+.skill-pill-icon {
+  flex-shrink: 0;
 }
 
 @media (max-width: 768px) {
