@@ -5,8 +5,8 @@ import './ThemeToggle.css';
 
 const ThemeToggle = () => {
   const [isDark, setIsDark] = useState(() => {
-    const savedTheme = localStorage.getItem('theme');
-    return savedTheme ? savedTheme === 'dark' : true;
+    const savedTheme = localStorage.getItem('theme-v2');
+    return savedTheme !== 'light';
   });
 
   useEffect(() => {

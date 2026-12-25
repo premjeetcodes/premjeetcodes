@@ -12,9 +12,10 @@ export function applyPalette(paletteId) {
 }
 
 export function applyTheme(theme) {
-  document.documentElement.setAttribute('data-theme', theme);
-  localStorage.setItem('theme', theme);
-  window.dispatchEvent(new CustomEvent('theme-change', { detail: theme }));
+  const next = theme === 'light' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('theme-v2', next);
+  window.dispatchEvent(new CustomEvent('theme-change', { detail: next }));
 }
 
 export function toggleThemeGlobal() {
