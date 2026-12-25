@@ -1,25 +1,40 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, Mail } from 'lucide-react';
+import { FaLinkedinIn } from 'react-icons/fa';
 import AnimatedSection from '../components/AnimatedSection';
 import GlowButton from '../components/GlowButton';
-import { Link } from 'react-router-dom';
-import AnimatedBlocks from '../components/AnimatedBlocks';
+import { profile } from '../data/profileData';
 import './CommunityCTA.css';
 
 const CommunityCTA = () => {
   return (
     <AnimatedSection className="community-section">
-      <AnimatedBlocks variant={1} />
       <div className="community-banner glass-panel">
         <div className="community-content">
-          <h2 className="community-title">Let's Connect</h2>
-          <h3 className="community-subtitle">Build something <span className="text-gradient-orange">amazing</span></h3>
+          <span className="section-eyebrow">Let&apos;s Work Together</span>
+          <h2 className="community-title">
+            Hiring for a <span className="text-gradient-orange">Senior Engineer</span> or building AI systems?
+          </h2>
           <p className="community-desc">
-            Let's work together to transform your complex ideas into powerful digital realities.
+            I&apos;m open to Senior Software Engineer, Backend / Full Stack, and AI Systems roles — plus architecture consulting for high-throughput enterprise platforms.
           </p>
           <div className="community-actions">
             <Link to="/contact">
-              <GlowButton>Get in Touch</GlowButton>
+              <GlowButton>
+                Start a Conversation <ArrowRight size={16} aria-hidden="true" />
+              </GlowButton>
             </Link>
+            <a href={profile.emailHref}>
+              <GlowButton variant="secondary">
+                <Mail size={16} aria-hidden="true" /> Email Directly
+              </GlowButton>
+            </a>
+            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+              <GlowButton variant="secondary">
+                <FaLinkedinIn size={15} aria-hidden="true" /> LinkedIn
+              </GlowButton>
+            </a>
           </div>
         </div>
       </div>

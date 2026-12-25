@@ -1,56 +1,46 @@
 import React from 'react';
-import AnimatedSection from '../components/AnimatedSection';
-import GlassCard from '../components/GlassCard';
-import GlowButton from '../components/GlowButton';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import AnimatedBlocks from '../components/AnimatedBlocks';
+import AnimatedSection from '../components/AnimatedSection';
+import GlassCard from '../components/GlassCard';
+import { projects } from '../data/profileData';
 import './PortfolioHighlights.css';
 
-const works = [
-  {
-    title: "SalesTown CRM",
-    category: "ERP & Lead Management",
-    desc: "A comprehensive CRM and Lead Management Platform.",
-    gradient: "linear-gradient(135deg, #0088ff, #00d2ff)"
-  },
-  {
-    title: "AI Chatbot",
-    category: "LLM & MCP Integration",
-    desc: "Conversational interface connecting LLMs to backend APIs.",
-    gradient: "linear-gradient(135deg, #ff7b00, #ffa94d)"
-  },
-  {
-    title: "Forus Electric",
-    category: "E-commerce Platform",
-    desc: "Multi-language online store for electrical products.",
-    gradient: "linear-gradient(135deg, #10b981, #34d399)"
-  }
-];
-
 const PortfolioHighlights = () => {
+  const featured = projects.slice(0, 3);
+
   return (
     <AnimatedSection id="portfolio" className="portfolio-highlights">
-      <AnimatedBlocks variant={3} />
-      <div className="section-header">
+      <div className="section-header-row">
         <div>
-          <h2 className="section-title text-left">Featured <span className="text-gradient-blue">Projects</span></h2>
-          <p className="section-subtitle">A glimpse into my recent successful projects.</p>
+          <span className="section-eyebrow">Featured Work</span>
+          <h2 className="section-title text-left">
+            Signature <span className="text-gradient-blue">Systems</span>
+          </h2>
+          <p className="section-subtitle">
+            Flagship AI, voice automation, and enterprise CRM systems built in production.
+          </p>
         </div>
         <Link to="/portfolio" className="view-all-btn">
-          View All <ArrowRight size={18} />
+          All Case Studies <ArrowRight size={16} aria-hidden="true" />
         </Link>
       </div>
 
       <div className="works-grid">
-        {works.map((work, index) => (
-          <GlassCard key={index} className="work-card">
-            <div className="work-image-placeholder" style={{ background: work.gradient }}>
-              <span className="work-category">{work.category}</span>
+        {featured.map((work) => (
+          <GlassCard key={work.id} className="work-card">
+            <div className="work-top-row">
+              <span className="work-category mono">{work.categoryLabel}</span>
+              <span className="work-metric mono">{work.metric}</span>
             </div>
-            <div className="work-info">
-              <h3>{work.title}</h3>
-              <p>{work.desc}</p>
+            <h3 className="work-title">{work.title}</h3>
+            <p className="work-desc">{work.summary}</p>
+            <div className="work-tags">
+              {work.tags.slice(0, 4).map((tag) => (
+                <span key={tag} className="work-tag mono">
+                  {tag}
+                </span>
+              ))}
             </div>
           </GlassCard>
         ))}

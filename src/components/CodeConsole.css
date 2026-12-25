@@ -1,0 +1,215 @@
+.code-console {
+  overflow: hidden;
+  border-color: var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--glass-shadow), 0 0 42px -18px var(--accent-primary-glow);
+}
+
+.console-topbar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-color);
+  overflow-x: auto;
+}
+
+.console-dots {
+  display: flex;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.cdot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.cdot.red { background: #ef4444; }
+.cdot.yellow { background: #f59e0b; }
+.cdot.green { background: #10b981; }
+
+.console-tabs {
+  display: flex;
+  gap: 0.35rem;
+  flex: 1;
+  min-width: max-content;
+}
+
+.console-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.32rem 0.6rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.console-tab:hover {
+  color: var(--text-primary);
+  background: var(--bg-muted);
+}
+
+.console-tab.active {
+  color: var(--accent-secondary-light);
+  background: var(--accent-secondary-soft);
+  border-color: var(--border-highlight);
+}
+
+.console-body {
+  padding: 0.9rem;
+  min-height: 268px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: rgba(9, 11, 20, 0.35);
+}
+
+[data-theme="light"] .console-body {
+  background: rgba(241, 245, 249, 0.65);
+}
+
+.arch-svg-wrap {
+  width: 100%;
+}
+
+.arch-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Code Pane */
+.code-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  height: 100%;
+}
+
+.code-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.code-lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.7rem;
+  color: var(--accent-primary-light);
+}
+
+.code-toolbar-actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.code-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.22rem 0.5rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-size: 0.68rem;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.code-action-btn:hover {
+  border-color: var(--border-highlight);
+  color: var(--text-primary);
+}
+
+.code-pre {
+  margin: 0;
+  padding: 0.85rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  font-size: 0.74rem;
+  line-height: 1.6;
+  overflow-x: auto;
+  min-height: 215px;
+  color: var(--text-primary);
+}
+
+.code-line {
+  display: flex;
+  gap: 0.85rem;
+  white-space: pre;
+}
+
+.line-num {
+  width: 1.3rem;
+  text-align: right;
+  color: var(--text-muted);
+  opacity: 0.55;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.tok-comment { color: #64748b; font-style: italic; }
+.tok-kw { color: var(--accent-primary-light); font-weight: 600; }
+.tok-str { color: var(--accent-secondary-light); }
+.tok-num { color: var(--accent-emerald); }
+
+.typing-caret {
+  display: inline-block;
+  width: 7px;
+  height: 14px;
+  margin-left: 2px;
+  vertical-align: middle;
+  background: var(--accent-secondary-light);
+  animation: blink-caret 0.85s steps(1) infinite;
+}
+
+@keyframes blink-caret {
+  50% { opacity: 0; }
+}
+
+.console-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.55rem 0.9rem;
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-color);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--accent-emerald);
+}
+
+.live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-emerald);
+}
+
+@media (max-width: 640px) {
+  .footer-hint {
+    display: none;
+  }
+}

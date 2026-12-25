@@ -1,47 +1,49 @@
 import React from 'react';
+import { Code2, Layers, Cpu, Database, Network, Cloud, Plug, ShieldCheck } from 'lucide-react';
 import AnimatedSection from '../components/AnimatedSection';
+import GlassCard from '../components/GlassCard';
+import { skillCategories } from '../data/profileData';
 import './TechStack.css';
-import { motion } from 'framer-motion';
 
-// We'll use simple text/emoji or CSS for logos if SVG is not available, 
-// to keep it looking like the image grid.
-const techStack = [
-  { name: 'PHP', color: '#777bb3' },
-  { name: 'Node.js', color: '#8cc84b' },
-  { name: 'React.js', color: '#61dafb' },
-  { name: 'PostgreSQL', color: '#336791' },
-  { name: 'MongoDB', color: '#47a248' },
-  { name: 'MySQL', color: '#00758f' },
-  { name: 'Laravel', color: '#ff2d20' },
-  { name: 'Express.js', color: '#ffffff' },
-  { name: 'OpenAI / Claude', color: '#ff7b00' },
-  { name: 'Pinecone', color: '#00a8ff' },
-  { name: 'Flowise', color: '#ffcc00' },
-  { name: 'AWS', color: '#ff9900' },
-  { name: 'GCP', color: '#4285F4' },
-];
+const categoryIcons = {
+  languages: <Code2 size={18} aria-hidden="true" />,
+  frameworks: <Layers size={18} aria-hidden="true" />,
+  ai: <Cpu size={18} aria-hidden="true" />,
+  databases: <Database size={18} aria-hidden="true" />,
+  architecture: <Network size={18} aria-hidden="true" />,
+  cloud: <Cloud size={18} aria-hidden="true" />,
+  libraries: <Plug size={18} aria-hidden="true" />,
+  practices: <ShieldCheck size={18} aria-hidden="true" />,
+};
 
 const TechStack = () => {
   return (
-    <AnimatedSection id="tech" className="tech-section">
-      <h2 className="section-title">Technologies I <span className="text-gradient-orange">Work With</span></h2>
-      
-      <div className="tech-grid">
-        {techStack.map((tech, index) => (
-          <motion.div 
-            key={index} 
-            className="tech-item glass-panel"
-            whileHover={{ y: -10, scale: 1.05 }}
-            transition={{ type: "spring", stiffness: 300 }}
-          >
-            <div className="tech-logo" style={{ color: tech.color }}>
-              {/* Fallback to initials if we don't have SVGs */}
-              <span className="tech-initial" style={{ borderColor: tech.color }}>
-                 {tech.name.substring(0, 2).toUpperCase()}
-              </span>
+    <AnimatedSection id="skills" className="tech-section">
+      <div className="section-header-center">
+        <span className="section-eyebrow">Technical Matrix</span>
+        <h2 className="section-title">
+          Technical <span className="text-gradient-orange">Skills</span>
+        </h2>
+        <p className="section-subtitle">
+          Core languages, frameworks, AI/LLM tooling, databases, architecture patterns, and cloud infrastructure used in production.
+        </p>
+      </div>
+
+      <div className="skills-matrix-grid">
+        {skillCategories.map((cat) => (
+          <GlassCard key={cat.id} className={`skill-group-card ${cat.id === 'ai' ? 'highlight-ai' : ''}`}>
+            <div className="skill-group-header">
+              <span className="skill-group-icon">{categoryIcons[cat.id]}</span>
+              <h3 className="skill-group-title">{cat.title}</h3>
             </div>
-            <span className="tech-name">{tech.name}</span>
-          </motion.div>
+            <div className="skill-pills">
+              {cat.skills.map((skill) => (
+                <span key={skill} className="skill-pill mono">
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </GlassCard>
         ))}
       </div>
     </AnimatedSection>

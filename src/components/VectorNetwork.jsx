@@ -1,82 +1,153 @@
 import React, { useMemo } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 
-const VectorNetwork = () => {
-  // Generate random nodes to form a neural network
-  const nodes = useMemo(() => {
-    return Array.from({ length: 50 }).map((_, i) => ({
+// Deterministic pseudo-random generator so nodes never jump between renders
+function mulberry32(seed) {
+  let a = seed;
+  return () => {
+    a |= 0;
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+const VectorNetwork = ({ nodeCount = 30 }) => {
+  const shouldReduceMotion = useReducedMotion();
+
+  const { nodes, edges, pulses } = useMemo(() => {
+    const rand = mulberry32(20261226);
+    const pts = Array.from({ length: nodeCount }).map((_, i) => ({
       id: i,
-      x: Math.random() * 100,
-      y: Math.random() * 100,
-      size: Math.random() * 1.5 + 0.5,
-      color: Math.random() > 0.5 ? 'var(--accent-blue)' : 'var(--accent-orange)',
-      duration: Math.random() * 3 + 2
+      x: 4 + rand() * 92,
+      y: 4 + rand() * 92,
+      r: 0.45 + rand() * 0.55,
+      color: i % 2 === 0 ? 'var(--accent-primary-light)' : 'var(--accent-secondary-light)',
+      dur: 2.8 + rand() * 3.2,
+      delay: rand() * 2,
     }));
-  }, []);
 
-  // Connect nodes if they are within a certain distance
-  const edges = useMemo(() => {
     const lines = [];
-    for (let i = 0; i < nodes.length; i++) {
-      for (let j = i + 1; j < nodes.length; j++) {
-        const dx = nodes[i].x - nodes[j].x;
-        const dy = nodes[i].y - nodes[j].y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        
-        // If distance is less than 20 units (percentage based), draw a line
-        if (dist < 20) {
+    for (let i = 0; i < pts.length; i += 1) {
+      for (let j = i + 1; j < pts.length; j += 1) {
+        const dx = pts[i].x - pts[j].x;
+        const dy = pts[i].y - pts[j].y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 24) {
           lines.push({
             id: `${i}-${j}`,
-            x1: nodes[i].x,
-            y1: nodes[i].y,
-            x2: nodes[j].x,
-            y2: nodes[j].y,
-            opacity: (1 - dist / 20) * 0.4
+            x1: pts[i].x,
+            y1: pts[i].y,
+            x2: pts[j].x,
+            y2: pts[j].y,
+            opacity: (1 - dist / 24) * 0.32,
           });
         }
       }
     }
-    return lines;
-  }, [nodes]);
+
+    // Select a curated subset of edges for glowing data packets
+    const selectedPulses = lines
+      .filter((_, idx) => idx % 5 === 0)
+      .slice(0, 10)
+      .map((edge, idx) => ({
+        ...edge,
+        id: `pulse-${idx}`,
+        dur: 3.4 + (idx % 4) * 0.9,
+        delay: idx * 0.45,
+        color: idx % 2 === 0 ? 'var(--accent-secondary-light)' : 'var(--accent-primary-light)',
+      }));
+
+    return { nodes: pts, edges: lines, pulses: selectedPulses };
+  }, [nodeCount]);
 
   return (
-    <div style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, overflow: 'hidden', zIndex: 0, opacity: 0.6 }}>
-      {/* Background gradients to give depth */}
-      <div style={{ position: 'absolute', top: '-20%', left: '-10%', width: '50%', height: '50%', background: 'var(--accent-blue)', filter: 'blur(100px)', opacity: 'var(--bg-gradient-opacity)', borderRadius: '50%' }}></div>
-      <div style={{ position: 'absolute', bottom: '-20%', right: '-10%', width: '50%', height: '50%', background: 'var(--accent-orange)', filter: 'blur(100px)', opacity: 'var(--bg-gradient-opacity)', borderRadius: '50%' }}></div>
-      
-      <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none">
-        {edges.map(edge => (
-          <line 
+    <div
+      className="vector-network-layer"
+      aria-hidden="true"
+      style={{
+        position: 'absolute',
+        inset: 0,
+        overflow: 'hidden',
+        pointerEvents: 'none',
+        zIndex: 0,
+        maskImage: 'radial-gradient(ellipse 85% 75% at 50% 42%, black 30%, transparent 100%)',
+        WebkitMaskImage: 'radial-gradient(ellipse 85% 75% at 50% 42%, black 30%, transparent 100%)',
+      }}
+    >
+      <svg
+        width="100%"
+        height="100%"
+        viewBox="0 0 100 100"
+        preserveAspectRatio="xMidYMid slice"
+        style={{ opacity: 0.72 }}
+      >
+        {edges.map((edge) => (
+          <line
             key={edge.id}
-            x1={`${edge.x1}%`} 
-            y1={`${edge.y1}%`} 
-            x2={`${edge.x2}%`} 
-            y2={`${edge.y2}%`} 
-            stroke="var(--accent-blue-light)" 
-            strokeWidth="0.1"
+            x1={edge.x1}
+            y1={edge.y1}
+            x2={edge.x2}
+            y2={edge.y2}
+            stroke="var(--accent-primary-light)"
+            strokeWidth="0.11"
             strokeOpacity={edge.opacity}
           />
         ))}
-        {nodes.map(node => (
-          <motion.circle 
-            key={node.id}
-            cx={`${node.x}%`} 
-            cy={`${node.y}%`} 
-            r={node.size / 2}
-            fill={node.color}
-            initial={{ opacity: 0.3 }}
-            animate={{ 
-              opacity: [0.2, 0.8, 0.2],
-              r: [node.size/2, node.size, node.size/2]
-            }}
-            transition={{ 
-              duration: node.duration, 
-              repeat: Infinity, 
-              ease: 'easeInOut' 
-            }}
-          />
-        ))}
+
+        {!shouldReduceMotion &&
+          pulses.map((pulse) => (
+            <motion.circle
+              key={pulse.id}
+              r="0.52"
+              fill={pulse.color}
+              initial={{ cx: pulse.x1, cy: pulse.y1, opacity: 0 }}
+              animate={{
+                cx: [pulse.x1, pulse.x2],
+                cy: [pulse.y1, pulse.y2],
+                opacity: [0, 0.95, 0.95, 0],
+              }}
+              transition={{
+                duration: pulse.dur,
+                delay: pulse.delay,
+                repeat: Infinity,
+                ease: 'easeInOut',
+              }}
+            />
+          ))}
+
+        {nodes.map((node) =>
+          shouldReduceMotion ? (
+            <circle
+              key={node.id}
+              cx={node.x}
+              cy={node.y}
+              r={node.r}
+              fill={node.color}
+              opacity={0.45}
+            />
+          ) : (
+            <motion.circle
+              key={node.id}
+              cx={node.x}
+              cy={node.y}
+              r={node.r}
+              fill={node.color}
+              animate={{
+                opacity: [0.28, 0.9, 0.28],
+                scale: [0.92, 1.35, 0.92],
+              }}
+              transition={{
+                duration: node.dur,
+                delay: node.delay,
+                repeat: Infinity,
+                ease: 'easeInOut',
+              }}
+              style={{ transformOrigin: `${node.x}px ${node.y}px` }}
+            />
+          )
+        )}
       </svg>
     </div>
   );

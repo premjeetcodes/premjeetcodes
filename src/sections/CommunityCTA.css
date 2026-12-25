@@ -1,64 +1,56 @@
 .community-section {
-  padding: 4rem 0;
-  position: relative;
-  overflow: hidden;
+  padding-top: 2rem;
 }
 
 .community-banner {
   position: relative;
-  overflow: hidden;
-  padding: 4rem 2rem;
+  padding: 3.5rem 2rem;
   text-align: center;
-  border-radius: 24px;
-  background: linear-gradient(135deg, var(--bg-tertiary), var(--glass-bg));
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(ellipse 65% 75% at 15% 10%, rgba(37, 99, 235, 0.16), transparent 60%),
+    radial-gradient(ellipse 55% 70% at 85% 90%, rgba(234, 88, 12, 0.14), transparent 60%),
+    var(--bg-card);
   border: 1px solid var(--border-highlight);
 }
 
 .community-content {
-  position: relative;
-  z-index: 10;
-  max-width: 600px;
+  max-width: 680px;
   margin: 0 auto;
 }
 
 .community-title {
-  font-size: 1.2rem;
-  color: var(--accent-blue-light);
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  margin-bottom: 0.5rem;
-}
-
-.community-subtitle {
-  font-size: 2.5rem;
-  margin-bottom: 1.5rem;
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  font-weight: 800;
+  margin-bottom: 1rem;
+  text-wrap: balance;
 }
 
 .community-desc {
   color: var(--text-secondary);
-  font-size: 1.1rem;
+  font-size: 1.02rem;
+  line-height: 1.68;
   margin-bottom: 2rem;
 }
 
-.shape {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(60px);
-  z-index: 1;
+.community-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.85rem;
 }
 
-.shape-1 {
-  width: 300px;
-  height: 300px;
-  background: var(--accent-blue-glow);
-  top: -150px;
-  left: -100px;
-}
+@media (max-width: 640px) {
+  .community-banner {
+    padding: 2.5rem 1.25rem;
+  }
 
-.shape-2 {
-  width: 250px;
-  height: 250px;
-  background: var(--accent-orange-glow);
-  bottom: -100px;
-  right: -50px;
+  .community-actions {
+    flex-direction: column;
+  }
+
+  .community-actions > a,
+  .community-actions .glow-button {
+    width: 100%;
+  }
 }

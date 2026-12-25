@@ -1,50 +1,70 @@
 .topbar {
-  background: var(--bg-tertiary);
+  background: var(--bg-secondary);
   border-bottom: 1px solid var(--border-color);
-  padding: 0.5rem 0;
-  font-size: 0.85rem;
-  color: var(--text-secondary);
+  padding: 0.45rem 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
   font-weight: 500;
-  display: flex;
-  align-items: center;
-  z-index: 1001;
   position: relative;
+  z-index: 1001;
 }
 
 .topbar-container {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 0.75rem;
   flex-wrap: wrap;
-  gap: 0.5rem;
 }
 
-.topbar-left {
+.topbar-left,
+.topbar-right {
   display: flex;
   align-items: center;
-  gap: 0.8rem;
+  gap: 0.7rem;
+  flex-wrap: wrap;
 }
 
-.badge-icon {
-  color: var(--accent-blue-light);
-  display: flex;
+.status-indicator {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-emerald);
+  box-shadow: 0 0 0 3px var(--accent-emerald-soft);
+  flex-shrink: 0;
+}
+
+.topbar-status {
+  color: var(--text-secondary);
+}
+
+.topbar-meta,
+.topbar-link {
+  display: inline-flex;
   align-items: center;
+  gap: 0.35rem;
+  color: var(--text-muted);
+  transition: color var(--transition-fast);
+}
+
+.topbar-link:hover {
+  color: var(--text-primary);
 }
 
 .badge-divider {
   width: 1px;
   height: 12px;
-  background-color: var(--border-color);
-}
-
-.topbar-right {
-  text-align: right;
+  background-color: var(--border-strong);
 }
 
 @media (max-width: 768px) {
+  .topbar-right,
+  .badge-divider,
+  .topbar-meta {
+    display: none;
+  }
+
   .topbar-container {
     justify-content: center;
-    flex-direction: column;
-    text-align: center;
   }
 }

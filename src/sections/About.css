@@ -1,46 +1,63 @@
 .about-section {
-  padding-top: 2rem;
-  padding-bottom: 2rem;
+  padding-top: 1.5rem;
+  padding-bottom: 4rem;
 }
 
 .about-grid {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
 }
 
 .about-card {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 1rem;
-  padding: 1.5rem 2rem;
-  min-width: 250px;
-  flex: 1;
 }
 
 .about-icon-container {
-  display: flex;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
+}
+
+.about-icon-container.tone-blue {
+  background: var(--accent-blue-soft);
+  color: var(--accent-blue-light);
+  border: 1px solid var(--border-highlight);
+}
+
+.about-icon-container.tone-orange {
+  background: var(--accent-orange-soft);
+  color: var(--accent-orange-light);
+  border: 1px solid rgba(249, 115, 22, 0.3);
+}
+
+.about-icon-container.tone-emerald {
+  background: var(--accent-emerald-soft);
+  color: var(--accent-emerald);
+  border: 1px solid rgba(16, 185, 129, 0.3);
 }
 
 .about-title {
-  font-size: 1.1rem;
-  margin-bottom: 0;
+  font-size: 1.08rem;
+  margin-bottom: 0.35rem;
   font-weight: 600;
-  color: var(--text-primary);
 }
 
 .about-desc {
-  font-size: 0.85rem;
+  font-size: 0.92rem;
   color: var(--text-secondary);
-  line-height: 1.4;
-  margin-top: 0.5rem;
+  line-height: 1.6;
+  margin: 0;
 }
 
 @media (max-width: 768px) {
-  .about-card {
-    min-width: 100%;
+  .about-grid {
+    grid-template-columns: 1fr;
   }
 }

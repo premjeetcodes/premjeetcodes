@@ -1,10 +1,14 @@
 import React from 'react';
-import PortfolioHighlights from '../sections/PortfolioHighlights';
+import ProjectShowcase from '../sections/ProjectShowcase';
+import ImpactMetrics from '../sections/ImpactMetrics';
+import CommunityCTA from '../sections/CommunityCTA';
 
 const PortfolioPage = () => {
   return (
-    <div className="page-wrapper" style={{ paddingTop: '4rem' }}>
-      <PortfolioHighlights />
+    <div className="page-wrapper">
+      <ProjectShowcase />
+      <ImpactMetrics />
+      <CommunityCTA />
     </div>
   );
 };
