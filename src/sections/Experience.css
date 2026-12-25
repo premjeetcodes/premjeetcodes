@@ -65,6 +65,43 @@
   flex-wrap: wrap;
 }
 
+.exp-identity {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.exp-logo-box {
+  width: 58px;
+  height: 50px;
+  padding: 6px;
+  border-radius: var(--radius-md);
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px -4px rgba(2, 6, 23, 0.35);
+}
+
+.exp-logo-box.wide {
+  width: 82px;
+  padding: 7px 9px;
+}
+
+.exp-logo-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.exp-title-block {
+  min-width: 0;
+}
+
 .exp-role-row {
   display: flex;
   align-items: center;
@@ -192,6 +229,11 @@
 }
 
 @media (max-width: 480px) {
+  .exp-identity {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
   .exp-role {
     font-size: 1.12rem;
   }

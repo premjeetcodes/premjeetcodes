@@ -1,5 +1,5 @@
 import React from 'react';
-import { Building2 } from 'lucide-react';
+import { Cpu } from 'lucide-react';
 import { trustItems } from '../data/profileData';
 import './Clients.css';
 
@@ -11,8 +11,21 @@ const Clients = () => {
         <div className="clients-grid">
           {trustItems.map((item) => (
             <div key={item.name} className="client-chip">
-              <Building2 size={16} className="client-chip-icon" aria-hidden="true" />
-              <div>
+              {item.logo ? (
+                <span className="client-logo-tile">
+                  <img
+                    src={item.logo}
+                    alt={`${item.name} logo`}
+                    loading="lazy"
+                    className="client-logo-img"
+                  />
+                </span>
+              ) : (
+                <span className="client-icon-tile" aria-hidden="true">
+                  <Cpu size={15} />
+                </span>
+              )}
+              <div className="client-meta">
                 <span className="client-name">{item.name}</span>
                 <span className="client-detail mono">{item.detail}</span>
               </div>

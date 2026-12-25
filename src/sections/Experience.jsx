@@ -29,16 +29,28 @@ const Experience = () => {
 
             <GlassCard className="experience-card">
               <div className="exp-header">
-                <div>
-                  <div className="exp-role-row">
-                    <h3 className="exp-role">{exp.role}</h3>
-                    {exp.current && <span className="exp-current-pill mono">Current</span>}
+                <div className="exp-identity">
+                  {exp.logo && (
+                    <div className={`exp-logo-box ${exp.logoWide ? 'wide' : ''}`}>
+                      <img
+                        src={exp.logo}
+                        alt={`${exp.company} logo`}
+                        loading="lazy"
+                        className="exp-logo-img"
+                      />
+                    </div>
+                  )}
+                  <div className="exp-title-block">
+                    <div className="exp-role-row">
+                      <h3 className="exp-role">{exp.role}</h3>
+                      {exp.current && <span className="exp-current-pill mono">Current</span>}
+                    </div>
+                    <p className="exp-company">
+                      {exp.company}
+                      {exp.client ? <span className="exp-client"> ({exp.client})</span> : null}
+                    </p>
+                    <p className="exp-project mono">Project: {exp.project}</p>
                   </div>
-                  <p className="exp-company">
-                    {exp.company}
-                    {exp.client ? <span className="exp-client"> ({exp.client})</span> : null}
-                  </p>
-                  <p className="exp-project mono">Project: {exp.project}</p>
                 </div>
 
                 <div className="exp-meta">
