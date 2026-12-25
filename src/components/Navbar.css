@@ -176,9 +176,9 @@
     top: 72px;
     left: 0;
     width: 100%;
-    height: calc(100vh - 72px);
+    height: calc(100dvh - 72px);
     background: var(--bg-primary);
-    padding: 2rem 1.5rem;
+    padding: 1.5rem 1.25rem calc(2rem + env(safe-area-inset-bottom));
     gap: 0.35rem;
     transform: translateX(100%);
     transition: transform var(--transition-base);
@@ -186,6 +186,7 @@
     border-top: 1px solid var(--border-color);
     visibility: hidden;
     overflow-y: auto;
+    overscroll-behavior: contain;
   }
 
   .mobile-menu.open {
@@ -194,10 +195,10 @@
   }
 
   .mobile-nav-link {
-    font-size: 1.2rem;
+    font-size: 1.15rem;
     font-weight: 600;
     color: var(--text-secondary);
-    padding: 0.85rem 0.5rem;
+    padding: 0.8rem 0.5rem;
     border-bottom: 1px solid var(--border-color);
   }
 
@@ -207,5 +208,15 @@
 
   .mobile-menu-actions {
     margin-top: 1.5rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .logo-wordmark {
+    display: none;
+  }
+
+  .mobile-controls {
+    gap: 0.45rem;
   }
 }

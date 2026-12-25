@@ -273,14 +273,24 @@
 
 @media (max-width: 600px) {
   .ai-lab-shell {
-    padding: 1.25rem;
+    padding: 1.1rem;
   }
 
   .rag-form {
     flex-direction: column;
   }
 
+  .rag-input {
+    font-size: 16px;
+  }
+
   .rag-run-btn {
     justify-content: center;
+  }
+}
+
+@media (max-width: 380px) {
+  .rag-pipeline-steps {
+    grid-template-columns: 1fr;
   }
 }

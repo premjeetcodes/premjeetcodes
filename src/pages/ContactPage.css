@@ -188,13 +188,18 @@ a.contact-detail-item:hover {
   }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 640px) {
   .contact-info-panel,
   .contact-form-panel {
-    padding: 1.35rem;
+    padding: 1.25rem;
   }
 
   .form-row-two {
     grid-template-columns: 1fr;
+  }
+
+  .form-field input,
+  .form-field textarea {
+    font-size: 16px;
   }
 }

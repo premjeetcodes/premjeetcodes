@@ -210,6 +210,21 @@
 }
 
 @media (max-width: 640px) {
+  .console-body {
+    padding: 0.65rem;
+    min-height: 220px;
+  }
+
+  .code-pre {
+    font-size: 0.68rem;
+    padding: 0.7rem;
+    min-height: 190px;
+  }
+
+  .code-toolbar {
+    flex-wrap: wrap;
+  }
+
   .footer-hint {
     display: none;
   }

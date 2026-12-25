@@ -67,5 +67,16 @@
 @media (max-width: 600px) {
   .clients-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .client-chip {
+    padding: 0.6rem 0.7rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .clients-grid {
+    grid-template-columns: 1fr;
   }
 }

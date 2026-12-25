@@ -216,3 +216,20 @@
     aspect-ratio: 16 / 9;
   }
 }
+
+@media (max-width: 640px) {
+  .showcase-info {
+    padding: 1.2rem 1.2rem 1.35rem;
+  }
+
+  .showcase-card-top {
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.65rem;
+  }
+
+  .filter-btn {
+    padding: 0.45rem 0.85rem;
+    font-size: 0.8rem;
+  }
+}

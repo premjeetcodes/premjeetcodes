@@ -190,3 +190,13 @@
     align-items: flex-start;
   }
 }
+
+@media (max-width: 480px) {
+  .exp-role {
+    font-size: 1.12rem;
+  }
+
+  .exp-highlight-item {
+    font-size: 0.9rem;
+  }
+}

@@ -209,12 +209,33 @@
 
 @media (max-width: 640px) {
   .ai-fab {
-    right: 1rem;
-    bottom: 1rem;
+    right: calc(0.85rem + env(safe-area-inset-right));
+    bottom: calc(0.85rem + env(safe-area-inset-bottom));
+    height: 44px;
+    padding: 0 0.95rem;
+    font-size: 0.84rem;
+  }
+
+  .ai-fab.open {
+    width: 44px;
   }
 
   .ai-drawer {
-    right: 1rem;
-    bottom: 4.5rem;
+    left: 0.75rem;
+    right: 0.75rem;
+    width: auto;
+    bottom: calc(4.25rem + env(safe-area-inset-bottom));
+    height: min(500px, calc(100dvh - 6rem - env(safe-area-inset-bottom)));
+  }
+
+  .ai-input {
+    font-size: 16px;
+  }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .ai-drawer {
+    height: calc(100dvh - 5rem);
+    bottom: 3.75rem;
   }
 }
