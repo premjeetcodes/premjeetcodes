@@ -2,15 +2,15 @@
 
 export const RAG_CHUNKS = [
   {
-    id: 'resume.experience.techbliss',
-    label: 'TechBliss (NIIT) · Sr. SWE',
+    id: 'resume.experience.niit',
+    label: 'NIIT · Sr. SWE',
     keywords: [
-      'niit', 'techbliss', 'crm', 'salesforce', 'anam', 'avatar', 'video', 'mcp',
+      'niit', 'crm', 'salesforce', 'anam', 'avatar', 'video', 'mcp',
       'cxp', 'koolreport', 'elasticsearch', 'slim', 'bulk', 'ingestion', 'overhead',
       '40', 'compute', 'cost', 'costs', '20', 'current', 'present', 'gurgaon',
     ],
     answer:
-      'At TechBliss Digital Solutions (NIIT Client, May 2023 – Present), Premjeet architected a modular Salesforce-style enterprise CRM with Laravel & React.js, built an MCP-powered AI Interaction Panel for natural-language backend workflows, integrated ANAM conversational video AI, created a Slim Framework Smart Bulk Data Ingestion engine (-40% processing overhead), built sub-second CXP analytics with KoolReport & ElasticSearch, and refactored DB query plans to cut compute costs by 20%.',
+      'At NIIT (May 2023 – Present), Premjeet architected a modular Salesforce-style enterprise CRM with Laravel & React.js, built an MCP-powered AI Interaction Panel for natural-language backend workflows, integrated ANAM conversational video AI, created a Slim Framework Smart Bulk Data Ingestion engine (-40% processing overhead), built sub-second CXP analytics with KoolReport & ElasticSearch, and refactored DB query plans to cut compute costs by 20%.',
   },
   {
     id: 'resume.projects.rag',

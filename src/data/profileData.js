@@ -31,7 +31,7 @@ export const heroMetrics = [
 ];
 
 export const trustItems = [
-  { name: 'TechBliss Digital', detail: 'NIIT Client' },
+  { name: 'NIIT', detail: 'Senior SWE · Current' },
   { name: 'Maxmite Global', detail: 'Multi-Tenant SaaS' },
   { name: 'Ayka Tech & Systems', detail: 'Trading & ERP' },
   { name: 'Jagdamba Software', detail: 'Business Apps' },
@@ -41,10 +41,10 @@ export const trustItems = [
 
 export const experiences = [
   {
-    id: 'techbliss',
+    id: 'niit',
     role: 'Senior Software Engineer',
-    company: 'TechBliss Digital Solutions',
-    client: 'NIIT Client',
+    company: 'NIIT',
+    client: null,
     project: 'Enterprise CRM & AI Automation Suite',
     period: 'May 2023 – Present',
     location: 'Gurgaon, India',
@@ -207,7 +207,7 @@ export const projects = [
     title: 'Enterprise CRM & AI Automation Suite',
     category: 'enterprise',
     categoryLabel: 'Enterprise / AI',
-    subtitle: 'NIIT Client · TechBliss Digital Solutions',
+    subtitle: 'NIIT',
     summary:
       'Modular Salesforce-style enterprise CRM featuring lead pipelines, role-based account hierarchies, MCP-powered natural-language operations, and real-time CXP analytics.',
     highlights: [
