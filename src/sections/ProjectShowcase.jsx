@@ -49,11 +49,20 @@ const ProjectShowcase = () => {
       <div className="showcase-grid">
         {filteredProjects.map((project) => (
           <GlassCard key={project.id} className="showcase-card">
-            <div className="showcase-card-top">
-              <span className={`category-pill mono cat-${project.category}`}>
-                {project.categoryLabel}
-              </span>
-              <span className="project-metric-pill mono">{project.metric}</span>
+            <div className="showcase-media">
+              <img
+                src={project.image}
+                alt={project.imageAlt}
+                loading="lazy"
+                className="showcase-img"
+              />
+              <div className="showcase-media-scrim" aria-hidden="true" />
+              <div className="showcase-card-top">
+                <span className={`category-pill mono cat-${project.category}`}>
+                  {project.categoryLabel}
+                </span>
+                <span className="project-metric-pill mono">{project.metric}</span>
+              </div>
             </div>
 
             <div className="showcase-info">

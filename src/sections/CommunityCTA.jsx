@@ -7,12 +7,18 @@ import GlowButton from '../components/GlowButton';
 import { profile } from '../data/profileData';
 import './CommunityCTA.css';
 
+const bannerImg = `${import.meta.env.BASE_URL}images/ai-core-banner.jpg`;
+
 const CommunityCTA = () => {
   return (
     <AnimatedSection className="community-section">
-      <div className="community-banner glass-panel">
+      <div
+        className="community-banner glass-panel"
+        style={{ backgroundImage: `url(${bannerImg})` }}
+      >
+        <div className="community-scrim" aria-hidden="true" />
         <div className="community-content">
-          <span className="section-eyebrow">Let&apos;s Work Together</span>
+          <span className="section-eyebrow community-eyebrow">Let&apos;s Work Together</span>
           <h2 className="community-title">
             Hiring for a <span className="text-gradient-orange">Senior Engineer</span> or building AI systems?
           </h2>
@@ -26,12 +32,12 @@ const CommunityCTA = () => {
               </GlowButton>
             </Link>
             <a href={profile.emailHref}>
-              <GlowButton variant="secondary">
+              <GlowButton variant="secondary" className="banner-secondary-btn">
                 <Mail size={16} aria-hidden="true" /> Email Directly
               </GlowButton>
             </a>
             <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
-              <GlowButton variant="secondary">
+              <GlowButton variant="secondary" className="banner-secondary-btn">
                 <FaLinkedinIn size={15} aria-hidden="true" /> LinkedIn
               </GlowButton>
             </a>

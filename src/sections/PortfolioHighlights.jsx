@@ -29,18 +29,24 @@ const PortfolioHighlights = () => {
       <div className="works-grid">
         {featured.map((work) => (
           <GlassCard key={work.id} className="work-card">
-            <div className="work-top-row">
-              <span className="work-category mono">{work.categoryLabel}</span>
-              <span className="work-metric mono">{work.metric}</span>
+            <div className="work-media">
+              <img src={work.image} alt={work.imageAlt} loading="lazy" className="work-img" />
+              <div className="work-media-scrim" aria-hidden="true" />
+              <div className="work-top-row">
+                <span className="work-category mono">{work.categoryLabel}</span>
+                <span className="work-metric mono">{work.metric}</span>
+              </div>
             </div>
-            <h3 className="work-title">{work.title}</h3>
-            <p className="work-desc">{work.summary}</p>
-            <div className="work-tags">
-              {work.tags.slice(0, 4).map((tag) => (
-                <span key={tag} className="work-tag mono">
-                  {tag}
-                </span>
-              ))}
+            <div className="work-info">
+              <h3 className="work-title">{work.title}</h3>
+              <p className="work-desc">{work.summary}</p>
+              <div className="work-tags">
+                {work.tags.slice(0, 4).map((tag) => (
+                  <span key={tag} className="work-tag mono">
+                    {tag}
+                  </span>
+                ))}
+              </div>
             </div>
           </GlassCard>
         ))}

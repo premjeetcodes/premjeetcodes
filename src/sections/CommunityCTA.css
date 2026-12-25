@@ -4,30 +4,50 @@
 
 .community-banner {
   position: relative;
-  padding: 3.5rem 2rem;
+  overflow: hidden;
+  padding: 4rem 2rem;
   text-align: center;
   border-radius: var(--radius-xl);
-  background:
-    radial-gradient(ellipse 65% 75% at 15% 10%, rgba(37, 99, 235, 0.16), transparent 60%),
-    radial-gradient(ellipse 55% 70% at 85% 90%, rgba(234, 88, 12, 0.14), transparent 60%),
-    var(--bg-card);
+  background-color: #090b14;
+  background-size: cover;
+  background-position: center;
   border: 1px solid var(--border-highlight);
 }
 
+.community-scrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 80% 85% at 50% 50%,
+    rgba(9, 11, 20, 0.72) 0%,
+    rgba(9, 11, 20, 0.52) 100%
+  );
+  pointer-events: none;
+}
+
 .community-content {
+  position: relative;
+  z-index: 1;
   max-width: 680px;
   margin: 0 auto;
+}
+
+.community-eyebrow {
+  color: #67e8f9;
+  background: rgba(6, 182, 212, 0.16);
+  border-color: rgba(34, 211, 238, 0.4);
 }
 
 .community-title {
   font-size: clamp(1.75rem, 3vw, 2.35rem);
   font-weight: 800;
+  color: #f8fafc;
   margin-bottom: 1rem;
   text-wrap: balance;
 }
 
 .community-desc {
-  color: var(--text-secondary);
+  color: #cbd5e1;
   font-size: 1.02rem;
   line-height: 1.68;
   margin-bottom: 2rem;
@@ -40,9 +60,20 @@
   gap: 0.85rem;
 }
 
+.banner-secondary-btn {
+  background: rgba(15, 23, 42, 0.72);
+  color: #f8fafc;
+  border-color: rgba(148, 163, 184, 0.35);
+}
+
+.banner-secondary-btn:hover {
+  background: rgba(30, 41, 59, 0.9);
+  border-color: rgba(167, 139, 250, 0.6);
+}
+
 @media (max-width: 640px) {
   .community-banner {
-    padding: 2.5rem 1.25rem;
+    padding: 2.75rem 1.25rem;
   }
 
   .community-actions {

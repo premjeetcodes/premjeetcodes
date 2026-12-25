@@ -182,6 +182,8 @@ export const projects = [
     ],
     tags: ['Node.js', 'Express', 'React', 'Pinecone', 'Redis', 'PostgreSQL', 'WebSockets'],
     metric: 'Low-Latency Streaming',
+    image: `${import.meta.env.BASE_URL}images/project-rag.jpg`,
+    imageAlt: '3D visualization of document cards turning into glowing vector embeddings inside a neural matrix cube',
   },
   {
     id: 'voice-ai-engine',
@@ -197,6 +199,8 @@ export const projects = [
     ],
     tags: ['MERN Stack', 'Vapi AI', 'Twilio', 'Webhooks', 'Node.js', 'MongoDB'],
     metric: 'Real-Time CRM Sync',
+    image: `${import.meta.env.BASE_URL}images/project-voice-ai.jpg`,
+    imageAlt: '3D glass voice sphere surrounded by luminous cyan and violet acoustic sound wave ribbons',
   },
   {
     id: 'niit-crm-ai',
@@ -213,6 +217,8 @@ export const projects = [
     ],
     tags: ['Laravel', 'React.js', 'Slim', 'MCP', 'ElasticSearch', 'KoolReport', 'ANAM AI'],
     metric: '-40% Bulk Overhead',
+    image: `${import.meta.env.BASE_URL}images/project-crm-ai.jpg`,
+    imageAlt: 'Isometric dark glass CRM dashboard cards connected by luminous AI automation pipelines',
   },
   {
     id: 'hft-trading',
@@ -228,6 +234,8 @@ export const projects = [
     ],
     tags: ['Node.js', 'Socket.IO', 'Zerodha KITE API', 'Redis', 'GCP', 'Webhooks'],
     metric: '+30% Faster APIs',
+    image: `${import.meta.env.BASE_URL}images/project-trading.jpg`,
+    imageAlt: 'Glowing emerald, cyan, and violet low-latency market data light ribbons over a dark horizon grid',
   },
   {
     id: 'multi-tenant-ops',
@@ -243,6 +251,8 @@ export const projects = [
     ],
     tags: ['Node.js', 'Express.js', 'MySQL', 'JWT', 'RBAC', 'REST APIs'],
     metric: '+25% Throughput',
+    image: `${import.meta.env.BASE_URL}images/project-multitenant.jpg`,
+    imageAlt: 'Isolated clusters of dark glass server cubes linked by luminous violet and cyan fiber bridges',
   },
 ];
 
